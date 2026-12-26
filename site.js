@@ -3,7 +3,9 @@ const kutu=document.getElementById('oynatici'),yer=document.getElementById('oy-y
 function oynatici(k){
   const o=document.createElement('video'),kok=SITE?'/':'';
   o.src=kok+'v/'+k+'.mp4';o.poster=kok+'g/kapak-'+k+'.webp';o.controls=true;o.playsInline=true;o.autoplay=true;
-  o.title=VID[k][3];return o;
+  o.title=VID[k][3];
+  if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'video-'+k,title:VID[k][3],event:true});
+  return o;
 }
 function oynat(k){
   const [ad,s,sutun]=VID[k],o=oynatici(k);
