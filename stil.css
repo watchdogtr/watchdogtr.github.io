@@ -19,6 +19,7 @@ a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid var(--k);
 .one{position:relative;display:grid;align-items:end;min-height:min(680px,82vh);overflow:hidden}
 .one>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%}
 .one::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0F1512 0,#0F1512d9 26%,#0F151259 62%,#0F151266 100%)}
+.one.dik{background:#0F1512}.one.dik>img{left:auto;right:max(0px,calc(50vw - 760px));width:min(62%,900px);object-position:50% 45%;-webkit-mask-image:linear-gradient(90deg,#0000 2%,#000 42%,#000 86%,#0000 100%);mask-image:linear-gradient(90deg,#0000 2%,#000 42%,#000 86%,#0000 100%)}.one.dik::after{background:linear-gradient(0deg,#0F1512 0,#0F151200 32%),linear-gradient(90deg,#0F1512 38%,#0F151200 66%)}.one.dik .spot{max-width:26em}
 .one .ic{position:relative;z-index:1;padding:120px max(5vw,18px,calc(50vw - 620px)) 40px}
 .one h1{font-size:clamp(42px,7.4vw,88px);line-height:1.03;max-width:12em}
 .spot{font-size:clamp(18px,1.7vw,21px);line-height:1.5;max-width:36em;margin-top:18px;color:var(--m)}
@@ -65,4 +66,6 @@ dialog::backdrop{background:#060908eb}
 @media(max-width:1020px){.kayan{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:780px){.kayan{grid-template-columns:1fr}}
 .ac{border:0;padding:0;width:100%;cursor:pointer;background:none}.ac img{width:100%;aspect-ratio:9/16;object-fit:cover}.ac::after{width:64px;height:64px}.ac:focus-visible{outline:2px solid var(--k);outline-offset:4px}
+
+@media(max-width:780px){.one.dik>img{right:0;width:100%;height:70%;bottom:auto;object-position:50% 30%;-webkit-mask-image:none;mask-image:none}.one.dik::after{background:linear-gradient(0deg,#0F1512 30%,#0F1512cc 48%,#0F151200 80%)}}
 .s-vaka{--p:#B8D0EA;--d:#234E7E}.r-vaka{color:#B8D0EA}.s-kendini{--p:#CFC3EC;--d:#4E3A8C}.r-kendini{color:#CFC3EC}.s-gundem{--p:#F2B8B5;--d:#86292C}.r-gundem{color:#F2B8B5}.s-nerede{--p:#F6C9A4;--d:#7A3D10}.r-nerede{color:#F6C9A4}.s-taktik{--p:#BFE3C8;--d:#24613A}.r-taktik{color:#BFE3C8}
