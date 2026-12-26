@@ -6,14 +6,13 @@ function oynatici(k){
   o.title=VID[k][3];return o;
 }
 function oynat(k){
-  const [ad,s,sutun,,yt]=VID[k],o=oynatici(k);
+  const [ad,s,sutun]=VID[k],o=oynatici(k);
   yer.replaceChildren(o);
   const e=document.getElementById('oy-sutun');e.textContent=sutun;e.className='sekme s-'+s;
   document.getElementById('oy-ad').textContent=ad;
   const l=document.getElementById('oy-link');l.replaceChildren();
   const bag=(metin,h,yeni)=>{const x=document.createElement('a');x.textContent=metin;x.href=h;if(yeni){x.target='_blank';x.rel='noopener'}l.append(x)};
-  bag('Adımları oku',SITE?'/video/'+k+'/':'#'+k);
-  if(yt)bag('YouTube’da aç','https://www.youtube.com/shorts/'+yt,true);
+  bag('Yöntemi incele',SITE?'/video/'+k+'/':'#'+k);
   kutu.showModal();
   if(o.play)o.play().catch(()=>{});
 }
