@@ -34,6 +34,10 @@ for(const s of document.querySelectorAll('.serit')){
   s.addEventListener('click',e=>{const y=e.target.dataset.yon;if(y)u.scrollTo({left:(n()+ +y)*u.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 }
 
+// Telefonda sayfa kayınca üst bölüm tek satıra iner (yüksekliği değişmez, logo satırı yukarı kayar; stil.css .dar).
+const tepe=document.querySelector('.tepe'),daralt=()=>tepe.classList.toggle('dar',scrollY>34);
+addEventListener('scroll',daralt,{passive:true});daralt();
+
 if(SITE){
   // Asıl sitede her sayfa ayrı adreste; yalnızca video listesinin süzgeci # ile çalışır.
   const liste=document.getElementById('liste');
