@@ -1,0 +1,67 @@
+{const VID={"gozlukteki-isik": ["The Light on the Glasses", "kendini", "Protect Yourself", "Are those glasses filming you?", "KpL2ru7kN4Q", "/en/video/the-light-on-the-glasses/"], "ufuktaki-ada": ["The Island on the Horizon", "nerede", "Where Is It?", "Where was the photo taken?", "IQ87Zq1ej7Y", "/en/video/the-island-on-the-horizon/"], "tuvaletteki-airtag": ["The AirTag in the Toilet", "vaka", "Case File", "Can an AirTag track an aircraft carrier?", "rudkbhesBAk", "/en/video/the-airtag-in-the-toilet/"], "golgenin-saati": ["The Shadow’s Hour", "taktik", "Tactics Notebook", "What time was the photo taken?", "4CJAvCCl5Pw", "/en/video/the-shadows-hour/"], "bes-bucuk-saniye": ["Five and a Half Seconds", "vaka", "Case File", "What is the second gunman claim based on?", "BdF3sNhjHDI", "/en/video/five-and-a-half-seconds/"], "yaniltan-tabela": ["The Misleading Sign", "nerede", "Where Is It?", "Was this photo taken in Syria?", "E3ChiZiNA0g", "/en/video/the-misleading-sign/"], "arsivdeki-kopya": ["The Copy in the Archive", "taktik", "Tactics Notebook", "Is your profile really gone?", "NaclJDFpTS0", "/en/video/the-copy-in-the-archive/"], "bedava-vpn": ["Free VPN", "kendini", "Protect Yourself", "Are free VPNs safe?", "-q3kKoaF2-w", "/en/video/free-vpn/"], "dar-vadi": ["The Narrow Valley", "nerede", "Where Is It?", "Where was this photo taken?", null, "/en/video/the-narrow-valley/"], "sahte-ajans": ["The Fake Agency", "kendini", "Protect Yourself", "Can you trust that news account?", null, "/en/video/the-fake-agency/"], "haritadaki-izlerin": ["Your Traces on the Map", "nerede", "Where Is It?", "Do your Google Maps reviews reveal your home?", "VPqMngNCtHc", "/en/video/your-traces-on-the-map/"], "olmayan-surum": ["The Version That Doesn’t Exist", "gundem", "News Alert", "Can you download GTA 6 for PC?", "COEoeN_b-Xw", "/en/video/the-version-that-doesnt-exist/"], "odunc-ses": ["The Borrowed Voice", "gundem", "News Alert", "Who makes money from this ad?", "MTcXBcmllAU", "/en/video/the-borrowed-voice/"], "reklamdaki-casus": ["The Spy in the Ad", "kendini", "Protect Yourself", "Can an ad infect your phone without a click?", "US6K4WoLcb8", "/en/video/the-spy-in-the-ad/"], "19-gun": ["19 Days", "gundem", "News Alert", "From jail to house arrest in 19 days", "Td1rNTgEhtw", "/en/video/19-days/"], "iklim-otoparki": ["The Climate Car Park", "vaka", "Case File", "Did farmland become a car park for the climate summit?", "JMRyJbLRS70", "/en/video/the-climate-car-park/"], "taklit-magaza": ["The Copycat Shop", "kendini", "Protect Yourself", "Is this shop real?", "yAVqIQk3Wgs", "/en/video/the-copycat-shop/"], "enkazdaki-kopek": ["The Dog in the Rubble", "vaka", "Case File", "Was this photo taken after the 6 February earthquake?", "Hc_da6zmZck", "/en/video/the-dog-in-the-rubble/"], "bagis-tuzagi": ["The Donation Trap", "kendini", "Protect Yourself", "Is your donation going to the right place?", "H0s8g2HYiyE", "/en/video/the-donation-trap/"], "tanitim": ["Introduction", "", "", "Watchdog.TR introduction video", "28nLl604H30"]},SITE=true;const DIL="en",INCELE="See the method in English";
+const kutu=document.getElementById('oynatici'),yer=document.getElementById('oy-yer');
+function oynatici(k){
+  const o=document.createElement('video'),kok=SITE?'/':'';
+  o.src=kok+'v/'+k+'.mp4';o.poster=kok+'g/kapak-'+k+'.webp';o.controls=true;o.playsInline=true;o.autoplay=true;
+  o.title=VID[k][3];
+  if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'video-'+k+(DIL&&'-'+DIL),title:VID[k][3],event:true});
+  return o;
+}
+function oynat(k){
+  const [ad,s,sutun]=VID[k],o=oynatici(k);
+  yer.replaceChildren(o);
+  const e=document.getElementById('oy-sutun');e.textContent=sutun;e.className='sekme s-'+s;
+  document.getElementById('oy-ad').textContent=ad;
+  const l=document.getElementById('oy-link');l.replaceChildren();
+  const bag=(metin,h,yeni)=>{const x=document.createElement('a');x.textContent=metin;x.href=h;if(yeni){x.target='_blank';x.rel='noopener'}l.append(x)};
+  bag(INCELE,SITE?(VID[k][5]||'/video/'+k+'/'):'#'+k);
+  kutu.showModal();
+  if(o.play)o.play().catch(()=>{});
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-ac]');if(b){const o=oynatici(b.dataset.ac);b.replaceWith(o);if(o.play)o.play().catch(()=>{});return}
+  const a=e.target.closest('a[data-v]');
+  if(a&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();oynat(a.dataset.v)}
+  else if(e.target===kutu||e.target.id==='oy-kapat')kutu.close();
+  else if(kutu.open&&e.target.closest('#oy-link a:not([target])'))kutu.close();
+});
+kutu.addEventListener('close',()=>yer.replaceChildren());
+
+for(const s of document.querySelectorAll('.serit')){
+  const u=s.querySelector('ul'),[geri,ileri]=s.querySelectorAll('button'),say=s.querySelector('.yon span');
+  const n=()=>Math.round(u.scrollLeft/u.clientWidth);
+  u.addEventListener('scroll',()=>{const i=n();say.textContent=i+1+' / 8';geri.disabled=i<1;ileri.disabled=i>6},{passive:true});
+  s.addEventListener('click',e=>{const y=e.target.dataset.yon;if(y)u.scrollTo({left:(n()+ +y)*u.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+}
+
+// Telefonda sayfa kayınca üst bölüm tek satıra iner (yüksekliği değişmez, logo satırı yukarı kayar; stil.css .dar).
+const tepe=document.querySelector('.tepe'),daralt=()=>tepe.classList.toggle('dar',scrollY>34);
+addEventListener('scroll',daralt,{passive:true});daralt();
+
+if(SITE){
+  // Asıl sitede her sayfa ayrı adreste; yalnızca video listesinin süzgeci # ile çalışır.
+  const liste=document.getElementById('liste');
+  const suz=()=>{const h=location.hash.slice(1),s=document.querySelector('[data-f="'+CSS.escape(h)+'"]')?h:'';
+    for(const li of liste.children)li.hidden=!!s&&li.dataset.s!==s;
+    for(const a of document.querySelectorAll('[data-f]'))a.toggleAttribute('aria-current',a.dataset.f===s)};
+  if(liste){addEventListener('hashchange',suz);suz()}
+}else{
+const sayfalar=[...document.querySelectorAll('.sayfa')];
+function git(ilk){
+  const h=location.hash.slice(1)||'ana';
+  const sutun=h.startsWith('videolar-')?h.slice(9):'';
+  const hedef=document.getElementById('sayfa-'+(sutun?'videolar':h))||document.getElementById(h)||sayfalar[0];
+  const s=hedef.closest('.sayfa')||sayfalar[0];
+  for(const x of sayfalar)x.hidden=x!==s;
+  if(kutu.open)kutu.close();
+  for(const v of document.querySelectorAll('video'))v.pause();
+  for(const li of document.querySelectorAll('#liste li'))li.hidden=!!sutun&&li.dataset.s!==sutun;
+  for(const a of document.querySelectorAll('[data-f]'))a.toggleAttribute('aria-current',a.dataset.f===sutun);
+  const ad=s.id.slice(6);
+  const kok=VID[ad]||s.querySelector('.kayan')?'videolar':ad.startsWith('yazi-')?'yazilar':ad;
+  for(const a of document.querySelectorAll('.tepe nav a'))a.toggleAttribute('aria-current',a.hash==='#'+kok);
+  if(hedef!==s)hedef.scrollIntoView();else if(!ilk)scrollTo(0,0);
+}
+addEventListener('hashchange',()=>git());git(true);
+}
+}
