@@ -87,6 +87,10 @@ html[lang=en] .tepe nav{--b:clamp(16px,5.6vw,28px);font-size:15px}html[lang=en] 
 
 /* Bilgisayarda ana sayfanın üst bölümü kısa, yazı yukarıda, başlık görselin üstüne binmez (Behlül, 28 Aralık 2026) */
 @media(min-width:781px){.one{min-height:min(485px,82vh);align-items:center}.one .ic{padding-top:56px;padding-bottom:56px}.one h1{max-width:7.2em;font-size:clamp(42px,6.4vw,80px)}.one h1.uzun{max-width:9.6em;font-size:clamp(36px,4.6vw,58px)}}
-/* Gündem Alarmı kırmızısı koyu olduğu için kategori kutusunda yazı siyah (28 Aralık 2026) */
-.sutunlar .s-gundem :is(h3,p,span){color:#0F1512}.sutunlar .s-gundem a:hover :is(h3,p,span){color:#F7F4EF}
-.s-vaka{--p:#B8D0EA;--d:#234E7E}.r-vaka{color:#B8D0EA}.s-kendini{--p:#CFC3EC;--d:#4E3A8C}.r-kendini{color:#CFC3EC}.s-gundem{--p:#E85550;--d:#86292C}.r-gundem{color:#E85550}.s-nerede{--p:#F6C9A4;--d:#7A3D10}.r-nerede{color:#F6C9A4}.s-taktik{--p:#BFE3C8;--d:#24613A}.r-taktik{color:#BFE3C8}
+/* Gündem Alarmı: Olmayan Sürüm kapağındaki koyu kırmızı #86292C (Behlül, 28 Aralık 2026). Koyu zeminde yazı rengi olarak okunmaz; hep zemin olur, üstüne kâğıt rengi yazı gelir. */
+.suz a.s-gundem[aria-current],.sekme.s-gundem,.s-gundem .sekme,.sutunlar .s-gundem a :is(h3,p,span){color:#F7F4EF}
+.sutunlar .s-gundem a:hover{background:#F7F4EF}.sutunlar .s-gundem a:hover :is(h3,p,span){color:#86292C}
+span.r-gundem{color:#F7F4EF;background:linear-gradient(#0000 14%,#86292C 14% 97%,#0000 97%);padding:0 .12em;margin:0 -.02em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+:is(h1,h2,h3):has(.r-gundem){line-height:1.16}
+.adim.s-gundem li::before,.s-gundem .adim li::before{color:#F7F4EF}
+.s-vaka{--p:#B8D0EA;--d:#234E7E}.r-vaka{color:#B8D0EA}.s-kendini{--p:#CFC3EC;--d:#4E3A8C}.r-kendini{color:#CFC3EC}.s-gundem{--p:#86292C;--d:#86292C}.r-gundem{color:#86292C}.s-nerede{--p:#F6C9A4;--d:#7A3D10}.r-nerede{color:#F6C9A4}.s-taktik{--p:#BFE3C8;--d:#24613A}.r-taktik{color:#BFE3C8}
