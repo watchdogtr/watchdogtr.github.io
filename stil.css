@@ -84,4 +84,7 @@ dialog::backdrop{background:#060908eb}
 @media(max-width:780px){.tepe nav{--b:clamp(9px,3vw,24px);justify-content:flex-start;gap:var(--b);font-size:clamp(12.5px,3.7vw,15px)}.tepe nav::before{content:"";flex:0 1 0px;margin-right:calc(-1*var(--b));transition:flex-grow .25s ease}.tepe.dar nav{--b:clamp(7px,2.4vw,24px);font-size:clamp(10.5px,3.15vw,15px)}.tepe.dar nav::before{flex-grow:1}
 html[lang=en] .tepe nav{--b:clamp(16px,5.6vw,28px);font-size:15px}html[lang=en] .tepe.dar nav{font-size:clamp(11px,3.3vw,15px)}}
 @media(prefers-reduced-motion:reduce){.tepe nav::before{transition:none}}
+
+/* Bilgisayarda ana sayfanın üst bölümü kısa, yazı yukarıda, başlık görselin üstüne binmez (Behlül, 28 Aralık 2026) */
+@media(min-width:781px){.one{min-height:min(485px,82vh);align-items:center}.one .ic{padding-top:56px;padding-bottom:56px}.one h1{max-width:7.2em;font-size:clamp(42px,6.4vw,80px)}.one h1.uzun{max-width:9.6em;font-size:clamp(36px,4.6vw,58px)}}
 .s-vaka{--p:#B8D0EA;--d:#234E7E}.r-vaka{color:#B8D0EA}.s-kendini{--p:#CFC3EC;--d:#4E3A8C}.r-kendini{color:#CFC3EC}.s-gundem{--p:#F2B8B5;--d:#86292C}.r-gundem{color:#F2B8B5}.s-nerede{--p:#F6C9A4;--d:#7A3D10}.r-nerede{color:#F6C9A4}.s-taktik{--p:#BFE3C8;--d:#24613A}.r-taktik{color:#BFE3C8}
