@@ -69,4 +69,11 @@ function git(ilk){
 }
 addEventListener('hashchange',()=>git());git(true);
 }
+
+// Paylaş: telefonda işletim sisteminin paylaşım penceresi, bilgisayarda bağlantıyı kopyalama.
+for(const b of document.querySelectorAll('[data-paylas]')){
+  const cep=navigator.share&&matchMedia('(pointer:coarse)').matches;if(cep)b.classList.add('cep');
+  b.addEventListener('click',()=>{const u=b.dataset.paylas,o=b.parentNode.querySelector('output');
+    if(cep)return navigator.share({title:b.dataset.baslik,url:u}).catch(()=>{});
+    navigator.clipboard.writeText(u).then(()=>{o.textContent=b.dataset.tamam;setTimeout(()=>o.textContent='',2000)}).catch(()=>{})})}
 }
