@@ -2,7 +2,7 @@
 const kutu=document.getElementById('oynatici'),yer=document.getElementById('oy-yer');
 function oynatici(k){
   const o=document.createElement('video'),kok=SITE?'/':'';
-  o.src=kok+'v/'+k.replace('tanitim-en','tanitim')+'.mp4';o.poster=kok+'g/kapak-'+k+'.webp';o.controls=true;o.playsInline=true;o.autoplay=true;
+  o.src=kok+'v/'+k.replace('tanitim-en','tanitim')+'.mp4';o.poster=kok+'g/kapak-'+k+(DIL&&k!='tanitim-en'?'-en':'')+'.webp';o.controls=true;o.playsInline=true;o.autoplay=true;
   o.title=VID[k][3];
   if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'video-'+k+(DIL&&'-'+DIL),title:VID[k][3],event:true});
   return o;
