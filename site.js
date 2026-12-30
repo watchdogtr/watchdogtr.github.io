@@ -38,6 +38,11 @@ for(const s of document.querySelectorAll('.serit')){
 const tepe=document.querySelector('.tepe'),daralt=()=>tepe.classList.toggle('dar',scrollY>34);
 addEventListener('scroll',daralt,{passive:true});daralt();
 
+// Sayfanın başına dönen düğme: bir ekrana yakın kayınca belirir.
+const basa=document.getElementById('basa'),goster=()=>basa.classList.toggle('acik',scrollY>innerHeight*.8);
+addEventListener('scroll',goster,{passive:true});goster();
+basa.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
+
 if(SITE){
   // Asıl sitede her sayfa ayrı adreste; yalnızca video listesinin süzgeci # ile çalışır.
   const liste=document.getElementById('liste');
