@@ -77,8 +77,8 @@ dialog::backdrop{background:#060908eb}
 .tepe nav:has(+.dil){margin-left:auto}
 .sozler h2{font-size:22px;margin-bottom:12px}.sozler p{font-size:16px;line-height:1.55;margin-top:10px}
 .cevirili{grid-template-rows:auto 1fr}.cevirili>.oynat{grid-column:1;grid-row:1}.cevirili>.sozler{grid-column:1;grid-row:2}.cevirili>.metin{grid-column:2;grid-row:1/3}
-.hak.cevirili>.oynat,.hak.cevirili>.sozler{grid-column:2}.hak.cevirili>:first-child{grid-column:1;grid-row:1/3}.hak .sozler p:not(.spot){font-size:16px;line-height:1.55;margin-top:10px}
-@media(max-width:780px){.dil{margin-right:-8px}.dil>*{padding:6px 10px}.tepe nav:has(+.dil){order:3;margin-left:0}.cevirili>*,.hak.cevirili>*,.hak.cevirili>:first-child{grid-column:1!important;grid-row:auto!important}.video.cevirili>.sozler{order:3}}
+
+@media(max-width:780px){.dil{margin-right:-8px}.dil>*{padding:6px 10px}.tepe nav:has(+.dil){order:3;margin-left:0}.cevirili>*{grid-column:1!important;grid-row:auto!important}.video.cevirili>.sozler{order:3}}
 
 /* Telefonda menü üstteyken sola, kayınca küçülüp sağa yaslanır (Behlül, 27 Aralık 2026; iki dilde de). ::before büyüyerek öğeleri sağa iter. Türkçede dört öge sığsın diye yazı ve aralık biraz küçük. */
 @media(max-width:780px){.tepe nav{--b:clamp(9px,3vw,24px);justify-content:flex-start;gap:var(--b);font-size:clamp(12.5px,3.7vw,15px)}.tepe nav::before{content:"";flex:0 1 0px;margin-right:calc(-1*var(--b));transition:flex-grow .25s ease}.tepe.dar nav{--b:clamp(7px,2.4vw,24px);font-size:clamp(10.5px,3.15vw,15px)}.tepe.dar nav::before{flex-grow:1}
