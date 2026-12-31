@@ -1,0 +1,459 @@
+{
+ "base": "https://watchdogtr.github.io",
+ "video": [
+  {
+   "id": "sanane",
+   "tarih": "2026-12-31",
+   "tr": {
+    "ad": "Sanane",
+    "soru": "Parolan ne?",
+    "ozet": "NordPass’in 2021 listesinde Türkiye’nin en çok kullanılan yedinci parolası “sanane”ydi. Birinci olan 123456, 2026 dünya listesinde de birinci.",
+    "yol": "/video/sanane/",
+    "kapak": "/o/kapak-sanane.jpg"
+   },
+   "en": {
+    "ad": "None of Your Business",
+    "soru": "What’s your password?",
+    "ozet": "In NordPass’s 2021 list, Türkiye’s seventh most used password was “sanane”: “none of your business”. The top one, 123456, is also first in the 2026 world list.",
+    "yol": "/en/video/none-of-your-business/",
+    "kapak": "/o/kapak-sanane-en.jpg"
+   }
+  },
+  {
+   "id": "guvertedeki-kosu",
+   "tarih": "2026-12-29",
+   "tr": {
+    "ad": "Güvertedeki Koşu",
+    "soru": "Uçak gemisinin yerini bir koşu ele verdi",
+    "ozet": "Bir Fransız subayı güvertede koştu, kaydı herkese açık Strava profiline yüklendi. Haritada denizin ortasında halkalar vardı.",
+    "yol": "/video/guvertedeki-kosu/",
+    "kapak": "/o/kapak-guvertedeki-kosu.jpg"
+   },
+   "en": {
+    "ad": "The Run on Deck",
+    "soru": "A run gave away an aircraft carrier’s position",
+    "ozet": "A French officer went for a run on deck and the record went up on a public Strava profile. On the map there were loops in the middle of the sea.",
+    "yol": "/en/video/the-run-on-deck/",
+    "kapak": "/o/kapak-guvertedeki-kosu-en.jpg"
+   }
+  },
+  {
+   "id": "alti-gunde-kanit",
+   "tarih": "2026-12-28",
+   "tr": {
+    "ad": "Altı Günde Kanıt",
+    "soru": "Sıra Küba’ya nasıl geldi?",
+    "ozet": "Trump 22 Aralık’ta Küba’nın silahlarından kimsenin emin olmadığını söyledi. Altı gün sonra Havana Limanı vuruldu.",
+    "yol": "/video/alti-gunde-kanit/",
+    "kapak": "/o/kapak-alti-gunde-kanit.jpg"
+   },
+   "en": {
+    "ad": "Proof in Six Days",
+    "soru": "How did it come to Cuba’s turn?",
+    "ozet": "On 22 December Trump said nobody was sure about Cuba’s weapons. Six days later Havana harbour was hit.",
+    "yol": "/en/video/proof-in-six-days/",
+    "kapak": "/o/kapak-alti-gunde-kanit-en.jpg"
+   }
+  },
+  {
+   "id": "gozlukteki-isik",
+   "tarih": "2026-12-26",
+   "tr": {
+    "ad": "Gözlükteki Işık",
+    "soru": "Gözlük seni çekiyor mu?",
+    "ozet": "Hollanda’da altı kameralı gözlük denendi. Yalnızca birinin kayıt ışığı uzaktan fark edildi.",
+    "yol": "/video/gozlukteki-isik/",
+    "kapak": "/o/kapak-gozlukteki-isik.jpg"
+   },
+   "en": {
+    "ad": "The Light on the Glasses",
+    "soru": "Are those glasses filming you?",
+    "ozet": "Six pairs of camera glasses were tested in the Netherlands. Only one had a recording light people noticed from a distance.",
+    "yol": "/en/video/the-light-on-the-glasses/",
+    "kapak": "/o/kapak-gozlukteki-isik-en.jpg"
+   }
+  },
+  {
+   "id": "ufuktaki-ada",
+   "tarih": "2026-12-25",
+   "tr": {
+    "ad": "Ufuktaki Ada",
+    "soru": "Fotoğraf nerede çekildi?",
+    "ozet": "Google kesin cevap vermedi ama bir ipucu verdi. Gerisi uydu görüntüsünde ve ufuktaki adada.",
+    "yol": "/video/ufuktaki-ada/",
+    "kapak": "/o/kapak-ufuktaki-ada.jpg"
+   },
+   "en": {
+    "ad": "The Island on the Horizon",
+    "soru": "Where was the photo taken?",
+    "ozet": "Google gave no definite answer, but it gave a clue. The rest came from a satellite image and the island on the horizon.",
+    "yol": "/en/video/the-island-on-the-horizon/",
+    "kapak": "/o/kapak-ufuktaki-ada-en.jpg"
+   }
+  },
+  {
+   "id": "tuvaletteki-airtag",
+   "tarih": "2026-12-23",
+   "tr": {
+    "ad": "Tuvaletteki AirTag",
+    "soru": "Uçak gemisi AirTag’le izlenir mi?",
+    "ozet": "İki YouTuber, Temmuz 2025’te Darwin limanındaki HMS Prince of Wales’in tuvaletine bir AirTag sakladıklarını ve gemiyi denizde izlediklerini söylüyor.",
+    "yol": "/video/tuvaletteki-airtag/",
+    "kapak": "/o/kapak-tuvaletteki-airtag.jpg"
+   },
+   "en": {
+    "ad": "The AirTag in the Toilet",
+    "soru": "Can an AirTag track an aircraft carrier?",
+    "ozet": "Two YouTubers say that in July 2025 they hid an AirTag in a toilet on HMS Prince of Wales in Darwin harbour and followed the ship at sea.",
+    "yol": "/en/video/the-airtag-in-the-toilet/",
+    "kapak": "/o/kapak-tuvaletteki-airtag-en.jpg"
+   }
+  },
+  {
+   "id": "golgenin-saati",
+   "tarih": "2026-12-21",
+   "tr": {
+    "ad": "Gölgenin Saati",
+    "soru": "Fotoğraf hangi saatte çekildi?",
+    "ozet": "Karede saat görünmese de gölge var. Gölgenin yönü ve boyu, yer ile tarih biliniyorsa çekim saatini verir. Videodaki örnek İstanbul’dan, 21 Aralık’tan.",
+    "yol": "/video/golgenin-saati/",
+    "kapak": "/o/kapak-golgenin-saati.jpg"
+   },
+   "en": {
+    "ad": "The Shadow’s Hour",
+    "soru": "What time was the photo taken?",
+    "ozet": "There is no clock in the picture, but there is a shadow. If you know the place and the date, the direction and length of a shadow give you the time.",
+    "yol": "/en/video/the-shadows-hour/",
+    "kapak": "/o/kapak-golgenin-saati-en.jpg"
+   }
+  },
+  {
+   "id": "bes-bucuk-saniye",
+   "tarih": "2026-12-19",
+   "tr": {
+    "ad": "Beş Buçuk Saniye",
+    "soru": "İkinci tetikçi iddiası neye dayanıyor?",
+    "ozet": "Hrant Dink cinayetindeki iddia iki kameranın saatine dayanıyor.",
+    "yol": "/video/bes-bucuk-saniye/",
+    "kapak": "/o/kapak-bes-bucuk-saniye.jpg"
+   },
+   "en": {
+    "ad": "Five and a Half Seconds",
+    "soru": "What is the second gunman claim based on?",
+    "ozet": "Hrant Dink, the editor of the Armenian-Turkish newspaper Agos, was shot dead in Istanbul in 2007.",
+    "yol": "/en/video/five-and-a-half-seconds/",
+    "kapak": "/o/kapak-bes-bucuk-saniye-en.jpg"
+   }
+  },
+  {
+   "id": "yaniltan-tabela",
+   "tarih": "2026-12-18",
+   "tr": {
+    "ad": "Yanıltan Tabela",
+    "soru": "Bu fotoğraf Suriye’de mi çekildi?",
+    "ozet": "Lokantanın Arapça tabelasında Halep yazıyor, sokaktaki iki aracın plakası iki ayrı şehirden. Fotoğraf İzmir’in Basmane semtinde çekildi.",
+    "yol": "/video/yaniltan-tabela/",
+    "kapak": "/o/kapak-yaniltan-tabela.jpg"
+   },
+   "en": {
+    "ad": "The Misleading Sign",
+    "soru": "Was this photo taken in Syria?",
+    "ozet": "The restaurant’s Arabic sign says Aleppo, and two cars in the street have plates from two different cities.",
+    "yol": "/en/video/the-misleading-sign/",
+    "kapak": "/o/kapak-yaniltan-tabela-en.jpg"
+   }
+  },
+  {
+   "id": "arsivdeki-kopya",
+   "tarih": "2026-12-14",
+   "tr": {
+    "ad": "Arşivdeki Kopya",
+    "soru": "Profilin gerçekten silindi mi?",
+    "ozet": "Twitter hesabını kapatınca profil X’ten kalkar. Daha önce arşive alındıysa o kopyalar durur.",
+    "yol": "/video/arsivdeki-kopya/",
+    "kapak": "/o/kapak-arsivdeki-kopya.jpg"
+   },
+   "en": {
+    "ad": "The Copy in the Archive",
+    "soru": "Is your profile really gone?",
+    "ozet": "When you close your Twitter account, the profile disappears from X. If it was archived before that, those copies stay.",
+    "yol": "/en/video/the-copy-in-the-archive/",
+    "kapak": "/o/kapak-arsivdeki-kopya-en.jpg"
+   }
+  },
+  {
+   "id": "bedava-vpn",
+   "tarih": "2026-12-12",
+   "tr": {
+    "ad": "Bedava VPN",
+    "soru": "Ücretsiz VPN güvenli mi?",
+    "ozet": "9 Aralık’ta Onlar TV’nin YouTube ve X hesapları Türkiye’den erişime engellendi. Kasım’da en az 2.810 X hesabı engellenmişti.",
+    "yol": "/video/bedava-vpn/",
+    "kapak": "/o/kapak-bedava-vpn.jpg"
+   },
+   "en": {
+    "ad": "Free VPN",
+    "soru": "Are free VPNs safe?",
+    "ozet": "On 9 December the YouTube and X accounts of Onlar TV, a Turkish YouTube channel, were blocked in Türkiye.",
+    "yol": "/en/video/free-vpn/",
+    "kapak": "/o/kapak-bedava-vpn-en.jpg"
+   }
+  },
+  {
+   "id": "dar-vadi",
+   "tarih": "2026-12-11",
+   "tr": {
+    "ad": "Dar Vadi",
+    "soru": "Bu fotoğraf nerede çekildi?",
+    "ozet": "Hikâyede dört şehir sorduk. Cevap Bitlis. Bulmak için iki ipucu ve bir uydu görüntüsü yetti.",
+    "yol": "/video/dar-vadi/",
+    "kapak": "/o/kapak-dar-vadi.jpg"
+   },
+   "en": {
+    "ad": "The Narrow Valley",
+    "soru": "Where was this photo taken?",
+    "ozet": "We asked in our Instagram story and gave four cities. The answer is Bitlis, in eastern Türkiye. Two clues and a satellite image were enough to find it.",
+    "yol": "/en/video/the-narrow-valley/",
+    "kapak": "/o/kapak-dar-vadi-en.jpg"
+   }
+  },
+  {
+   "id": "sahte-ajans",
+   "tarih": "2026-12-07",
+   "tr": {
+    "ad": "Sahte Ajans",
+    "soru": "Haber hesabı güvenilir mi?",
+    "ozet": "Takipçisi biriken sayfalar ad değiştirip “son dakika” bantlı bir haber hesabına dönüşebiliyor.",
+    "yol": "/video/sahte-ajans/",
+    "kapak": "/o/kapak-sahte-ajans.jpg"
+   },
+   "en": {
+    "ad": "The Fake Agency",
+    "soru": "Can you trust that news account?",
+    "ozet": "Pages that have built up followers can change their name and turn into a news account with a “breaking news” banner.",
+    "yol": "/en/video/the-fake-agency/",
+    "kapak": "/o/kapak-sahte-ajans-en.jpg"
+   }
+  },
+  {
+   "id": "haritadaki-izlerin",
+   "tarih": "2026-12-02",
+   "tr": {
+    "ad": "Haritadaki İzlerin",
+    "soru": "Google Haritalar yorumların evini gösteriyor mu?",
+    "ozet": "Bir mekânın yorumlarında yazanın adına dokunan herkes onun bütün yorumlarını ve fotoğraflarını tek sayfada görüyor.",
+    "yol": "/video/haritadaki-izlerin/",
+    "kapak": "/o/kapak-haritadaki-izlerin.jpg"
+   },
+   "en": {
+    "ad": "Your Traces on the Map",
+    "soru": "Do your Google Maps reviews reveal your home?",
+    "ozet": "Anyone who taps the name of a reviewer sees all of that person’s reviews and photos on one page.",
+    "yol": "/en/video/your-traces-on-the-map/",
+    "kapak": "/o/kapak-haritadaki-izlerin-en.jpg"
+   }
+  },
+  {
+   "id": "olmayan-surum",
+   "tarih": "2026-12-01",
+   "tr": {
+    "ad": "Olmayan Sürüm",
+    "soru": "GTA 6’yı PC’ye indirmek mümkün mü?",
+    "ozet": "Hayır. Oyun 19 Kasım 2026’da yalnızca PlayStation 5 ve Xbox Series X|S için çıktı. “GTA 6 PC indir” diye arayınca karşına gelen dosyalar sahte.",
+    "yol": "/video/olmayan-surum/",
+    "kapak": "/o/kapak-olmayan-surum.jpg"
+   },
+   "en": {
+    "ad": "The Version That Doesn’t Exist",
+    "soru": "Can you download GTA 6 for PC?",
+    "ozet": "No. The game came out on 19 November 2026 only for PlayStation 5 and Xbox Series X|S. The files that turn up when you search for “GTA 6 PC download” are fake.",
+    "yol": "/en/video/the-version-that-doesnt-exist/",
+    "kapak": "/o/kapak-olmayan-surum-en.jpg"
+   }
+  },
+  {
+   "id": "odunc-ses",
+   "tarih": "2026-11-29",
+   "tr": {
+    "ad": "Ödünç Ses",
+    "soru": "Bu reklamdan kim para kazanıyor?",
+    "ozet": "Trabzon’da bir göğüs hastalıkları profesörünün eski röportajına yapay zekâyla taklit edilmiş sesi eklendi.",
+    "yol": "/video/odunc-ses/",
+    "kapak": "/o/kapak-odunc-ses.jpg"
+   },
+   "en": {
+    "ad": "The Borrowed Voice",
+    "soru": "Who makes money from this ad?",
+    "ozet": "A voice imitated with AI was added to an old interview with a professor of chest diseases in Trabzon.",
+    "yol": "/en/video/the-borrowed-voice/",
+    "kapak": "/o/kapak-odunc-ses-en.jpg"
+   }
+  },
+  {
+   "id": "reklamdaki-casus",
+   "tarih": "2026-11-26",
+   "tr": {
+    "ad": "Reklamdaki Casus",
+    "soru": "Reklama tıklamadan casus yazılım bulaşır mı?",
+    "ozet": "Evet. Citizen Lab, İsrailli bir reklam şirketinin hedefli reklamları casus yazılım taşımak için kullandığını belgeledi.",
+    "yol": "/video/reklamdaki-casus/",
+    "kapak": "/o/kapak-reklamdaki-casus.jpg"
+   },
+   "en": {
+    "ad": "The Spy in the Ad",
+    "soru": "Can an ad infect your phone without a click?",
+    "ozet": "Yes. Citizen Lab documented that an Israeli advertising company used targeted ads to deliver spyware.",
+    "yol": "/en/video/the-spy-in-the-ad/",
+    "kapak": "/o/kapak-reklamdaki-casus-en.jpg"
+   }
+  },
+  {
+   "id": "19-gun",
+   "tarih": "2026-11-25",
+   "tr": {
+    "ad": "19 Gün",
+    "soru": "Sağlık gerekçesiyle 19 günde ev hapsi",
+    "ozet": "Fon soruşturmasında tutuklanan eski bir bakan, avukatının sağlık gerekçesiyle yaptığı itirazın ardından 24 Kasım 2026’da ev hapsine çıkarıldı.",
+    "yol": "/video/19-gun/",
+    "kapak": "/o/kapak-19-gun.jpg"
+   },
+   "en": {
+    "ad": "19 Days",
+    "soru": "From jail to house arrest in 19 days",
+    "ozet": "A former minister who had been jailed in Türkiye’s investment funds investigation was moved to house arrest on 24 November 2026, after their lawyer objected on health grounds.",
+    "yol": "/en/video/19-days/",
+    "kapak": "/o/kapak-19-gun-en.jpg"
+   }
+  },
+  {
+   "id": "iklim-otoparki",
+   "tarih": "2026-11-24",
+   "tr": {
+    "ad": "İklim Otoparkı",
+    "soru": "İklim zirvesi için tarla otopark mı oldu?",
+    "ozet": "Evet. COP31 İklim Zirvesi 9-22 Kasım 2026’da Antalya’da toplandı. Zirveden önce Aksu’daki tarım arazisinin otopark için betonlandığı paylaşıldı.",
+    "yol": "/video/iklim-otoparki/",
+    "kapak": "/o/kapak-iklim-otoparki.jpg"
+   },
+   "en": {
+    "ad": "The Climate Car Park",
+    "soru": "Did farmland become a car park for the climate summit?",
+    "ozet": "Yes. The COP31 climate summit met in Antalya on 9-22 November 2026.",
+    "yol": "/en/video/the-climate-car-park/",
+    "kapak": "/o/kapak-iklim-otoparki-en.jpg"
+   }
+  },
+  {
+   "id": "taklit-magaza",
+   "tarih": "2026-11-22",
+   "tr": {
+    "ad": "Taklit Mağaza",
+    "soru": "Bu mağaza gerçek mi?",
+    "ozet": "Yüzde 80 indirim, son 3 saat. Taklit mağazalar tanınmış markaların sitelerini kopyalıyor ve sosyal medya reklamlarıyla karşına çıkıyor.",
+    "yol": "/video/taklit-magaza/",
+    "kapak": "/o/kapak-taklit-magaza.jpg"
+   },
+   "en": {
+    "ad": "The Copycat Shop",
+    "soru": "Is this shop real?",
+    "ozet": "80 percent off, last 3 hours. Copycat shops copy the websites of well-known brands and reach you through social media ads.",
+    "yol": "/en/video/the-copycat-shop/",
+    "kapak": "/o/kapak-taklit-magaza-en.jpg"
+   }
+  },
+  {
+   "id": "enkazdaki-kopek",
+   "tarih": "2026-11-21",
+   "tr": {
+    "ad": "Enkazdaki Köpek",
+    "soru": "Bu fotoğraf 6 Şubat’ta mı çekildi?",
+    "ozet": "Hayır. 6 Şubat 2023 depreminden sonra enkazın başında bekleyen bir köpeğin fotoğrafı hızla yayıldı.",
+    "yol": "/video/enkazdaki-kopek/",
+    "kapak": "/o/kapak-enkazdaki-kopek.jpg"
+   },
+   "en": {
+    "ad": "The Dog in the Rubble",
+    "soru": "Was this photo taken after the 6 February earthquake?",
+    "ozet": "No. After the earthquake of 6 February 2023 in Türkiye and Syria, a photo of a dog waiting by the rubble spread fast.",
+    "yol": "/en/video/the-dog-in-the-rubble/",
+    "kapak": "/o/kapak-enkazdaki-kopek-en.jpg"
+   }
+  },
+  {
+   "id": "bagis-tuzagi",
+   "tarih": "2026-11-21",
+   "tr": {
+    "ad": "Bağış Tuzağı",
+    "soru": "Bağışın doğru yere gidiyor mu?",
+    "ozet": "Büyük afetlerden sonra tanınmış yardım kuruluşlarının adını kullanan sahte siteler kuruluyor.",
+    "yol": "/video/bagis-tuzagi/",
+    "kapak": "/o/kapak-bagis-tuzagi.jpg"
+   },
+   "en": {
+    "ad": "The Donation Trap",
+    "soru": "Is your donation going to the right place?",
+    "ozet": "After major disasters, fake sites appear that use the names of well-known aid organisations.",
+    "yol": "/en/video/the-donation-trap/",
+    "kapak": "/o/kapak-bagis-tuzagi-en.jpg"
+   }
+  }
+ ],
+ "yazi": [
+  {
+   "id": "yazi-yaniltan-tabela",
+   "tarih": "2026-12-25",
+   "yol": "/yazi/yaniltan-tabela/",
+   "kapak": "/o/yazi-yaniltan-tabela.jpg",
+   "tr": {
+    "soru": "Basmane’deki Halep tabelası: Bir fotoğrafın yeri ipuçlarından nasıl bulunur?",
+    "ozet": "Arapça lokanta tabelası Suriye’yi düşündürüyordu. Kararı sağdaki hırdavatçı tabelası verdi."
+   },
+   "en": {
+    "soru": "The Aleppo sign in Basmane: how do you find where a photo was taken from its clues?",
+    "ozet": ""
+   }
+  },
+  {
+   "id": "yazi-bedava-vpn",
+   "tarih": "2026-12-14",
+   "yol": "/yazi/bedava-vpn/",
+   "kapak": "/o/yazi-bedava-vpn.jpg",
+   "tr": {
+    "soru": "Tünelin öbür ucu: Erişim engelleri, ücretsiz VPN’ler ve güvenin el değiştirmesi",
+    "ozet": "VPN seçerken aslında kime güvendiğimizi seçiyoruz."
+   },
+   "en": {
+    "soru": "The other end of the tunnel: website blocking, free VPNs and trust changing hands",
+    "ozet": ""
+   }
+  },
+  {
+   "id": "yazi-haritadaki-izlerin",
+   "tarih": "2026-12-07",
+   "yol": "/yazi/haritadaki-izlerin/",
+   "kapak": "/o/yazi-haritadaki-izlerin.jpg",
+   "tr": {
+    "soru": "Üç yorum bir evi gösterir: Küçük izler birleşince adres nasıl ortaya çıkar?",
+    "ozet": "Bir çete lideri ve ABD üsleri, bırakılan harita yorumlarından nasıl izlendi?"
+   },
+   "en": {
+    "soru": "Three reviews point to a home: how do small traces add up to an address?",
+    "ozet": ""
+   }
+  },
+  {
+   "id": "yazi-reklamdaki-casus",
+   "tarih": "2026-12-02",
+   "yol": "/yazi/reklamdaki-casus/",
+   "kapak": "/o/yazi-reklamdaki-casus.jpg",
+   "tr": {
+    "soru": "Tıklamadan gelen tehdit: Reklam altyapısı bir gözetim aracına dönüşürse",
+    "ozet": "Citizen Lab’in AdFection raporu ve haber odaları için sonuçları."
+   },
+   "en": {
+    "soru": "The threat that comes without a click: when ad infrastructure becomes a surveillance tool",
+    "ozet": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+name: Pazartesi bülteni
+on:
+  schedule:
+    - cron: '17 7 * * 1'   # pazartesi 10.17, Türkiye saati
+  workflow_dispatch:
+    inputs:
+      deneme:
+        description: Yalnızca Brevo test listesine gönder
+        type: boolean
+        default: true
+permissions:
+  contents: read
+concurrency: bulten
+jobs:
+  gonder:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: bulten
+      - run: python3 bulten/gonder.py
+        env:
+          BREVO_KEY: ${{ secrets.BREVO_KEY }}
+          GOATCOUNTER_KEY: ${{ secrets.GOATCOUNTER_KEY }}
+          DENEME: ${{ github.event_name == 'workflow_dispatch' && inputs.deneme }}
