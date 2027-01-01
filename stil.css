@@ -164,7 +164,8 @@ footer:has(.sade) p:last-child{margin-left:0}
 @media(max-width:780px){.ny-kart{grid-template-columns:minmax(0,1fr)}.ny-kart>img{max-height:260px}}
 @media(max-width:410px){.tepe .logo img{width:132px}}
 @media(max-width:780px){body:has(.ny) #basa{display:none}}
-.ny-pay{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:28px}.ny-pay h3{flex-basis:100%;margin-bottom:6px}.ny-pay .paylas{margin:0}.ny-pay .paylas svg{width:22px;height:22px}.ny-hik{background:#F6C9A4;color:#0F1512;border:0;min-height:48px;padding:0 20px}.ny-hik:hover{background:#fff}.ny-hik:disabled{opacity:.5}
+.ny-pay{margin-top:28px}.ny-pay h3{margin-bottom:4px}.ny-pay .paylas{margin:0 0 0 -11px}.ny-pay .paylas svg{width:24px;height:24px}.ny-pay .paylas button:disabled{opacity:.4}
+.ny-son.bos{display:block;margin-top:22px}.ny-son.bos[hidden]{display:none}.bos .ny-pay{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;margin:0}.bos .ny-pay h3{margin:0;font:600 16px/1.4 "Plex Sans",system-ui,sans-serif;color:var(--m)}
 /* GeoDedektif adı: simge yanında, kutusuz */
 .ust:has(.geo){gap:12px;margin-bottom:18px}.geo{width:44px;height:44px;flex:none}.geo-ad{color:#F6C9A4;font-size:22px;letter-spacing:-.005em}
 @media(max-width:780px){.geo{width:38px;height:38px}.geo-ad{font-size:20px}}

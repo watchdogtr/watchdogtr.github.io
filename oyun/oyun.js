@@ -145,7 +145,7 @@ function onayla(){bitti=true;kayit.yaz(f.id,tahmin.map(q=>+q.toFixed(5)));
   alt();son();turlar();uc_(sigdir([tahmin,f.cevap]))}
 function el(t,o={},...k){const e=document.createElement(t);Object.assign(e,o);e.append(...k);return e}
 function son(){
-  const s=$('ny-son');s.hidden=!bitti;if(!bitti)return s.replaceChildren();
+  const s=$('ny-son');s.hidden=false;s.classList.toggle('bos',!bitti);if(!bitti)return s.replaceChildren(paylas());
   const k=km(tahmin,f.cevap),buldu=k<2,oteki=F.find(x=>x!==f&&!kayit.al(x.id)),d=el('div',{className:'ny-dug'}),basa=()=>$('ny').scrollIntoView({behavior:az?'auto':'smooth'});
   if(oteki)d.append(el('button',{type:'button',textContent:T.baska,onclick:()=>{ac(oteki);basa()}}));
   d.append(el('button',{type:'button',textContent:T.yeniden,onclick:()=>{kayit.yaz(f.id);ac(f);basa()}}));
@@ -154,15 +154,16 @@ function son(){
 }
 // Paylaşım: düz bağlantılar, dış betik yok. Cevap ne metinde ne görselde geçer.
 function paylas(k,buldu){
-  const metin=yaz_(buldu?T.pay0:T.pay,{ad:TUR.ad,g:f.gun,m:mesafe(k)}),adres=TUR.adres+'#'+f.id,b=encodeURIComponent(metin),u=encodeURIComponent(adres),p=el('div',{className:'paylas'}),o=el('output');
-  for(const[i,n,h]of[['whatsapp','WhatsApp','https://wa.me/?text='+b+'%20'+u],['x','X','https://x.com/intent/post?text='+b+'&url='+u],['facebook','Facebook','https://www.facebook.com/sharer/sharer.php?u='+u],['linkedin','LinkedIn','https://www.linkedin.com/sharing/share-offsite/?url='+u]]){
-    const a=el('a',{href:h,target:'_blank',rel:'noopener',title:yaz_(T.ile,{n})});a.setAttribute('aria-label',a.title);a.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="'+TUR.logo[i]+'"/></svg>';p.append(a)}
-  const kop=el('button',{type:'button',title:T.bagla,onclick:()=>navigator.clipboard.writeText(metin+' '+adres).then(()=>{o.textContent=T.kop;setTimeout(()=>o.textContent='',2000)}).catch(()=>{})});kop.setAttribute('aria-label',T.bagla);kop.innerHTML=TUR.bag;p.append(kop,o);
-  const h=el('button',{type:'button',className:'ny-hik',disabled:true,textContent:T.indir}),x=f;
+  const oynandi=k!==undefined,metin=yaz_(!oynandi?T.paysor:buldu?T.pay0:T.pay,{ad:TUR.ad,g:f.gun,m:oynandi&&mesafe(k)}),adres=TUR.adres+'#'+f.id,b=encodeURIComponent(metin),u=encodeURIComponent(adres),p=el('div',{className:'paylas'}),o=el('output'),x=f,svg=i=>'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="'+TUR.logo[i]+'"/></svg>',de=m=>{o.textContent=m;setTimeout(()=>o.textContent='',2500)};
+  // Instagram: web sayfası hikâye ekranını doğrudan açamaz (yalnızca uygulamalar açabilir). Telefonda görselle paylaşım menüsü açılır; title boş ve metinsiz olmalı, yoksa Instagram “Hikâye” seçeneğini göstermeyebiliyor.
+  const h=el('button',{type:'button',disabled:true,title:T.ig,innerHTML:svg('instagram')});h.setAttribute('aria-label',T.ig);p.append(h);
+  for(const[i,n,h]of[['whatsapp','WhatsApp','https://wa.me/?text='+b+'%20'+u],['x','X','https://x.com/intent/tweet?text='+b+'%0A'+u],['facebook','Facebook','https://www.facebook.com/sharer/sharer.php?u='+u],['linkedin','LinkedIn','https://www.linkedin.com/sharing/share-offsite/?url='+u]]){
+    const a=el('a',{href:h,target:'_blank',rel:'noopener',title:yaz_(T.ile,{n})});a.setAttribute('aria-label',a.title);a.innerHTML=svg(i);p.append(a)}
+  const kop=el('button',{type:'button',title:T.bagla,onclick:()=>navigator.clipboard.writeText(metin+' '+adres).then(()=>de(T.kop)).catch(()=>{})});kop.setAttribute('aria-label',T.bagla);kop.innerHTML=TUR.bag;p.append(kop,o);
   hikaye(k,buldu).then(blob=>{const d=new File([blob],'geodedektif-'+x.id+'.png',{type:'image/png'}),cep=matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[d]});
-    if(cep)h.textContent=T.gorsel;h.disabled=false;
-    h.onclick=()=>{if(cep)return navigator.share({files:[d]}).catch(()=>{});const a=el('a',{href:URL.createObjectURL(blob),download:d.name});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}}).catch(()=>h.remove());
-  return el('div',{className:'ny-pay'},el('h3',{textContent:T.paylas}),h,p);
+    h.disabled=false;
+    h.onclick=()=>{if(cep)return navigator.share({files:[d],title:''}).catch(()=>{});const a=el('a',{href:URL.createObjectURL(blob),download:d.name});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);de(T.indi)}}).catch(()=>h.remove());
+  return el('div',{className:'ny-pay'},el('h3',{textContent:oynandi?T.paylas:T.paybu}),p);
 }
 // Instagram hikâyesi için 1080×1920 görsel: fotoğraf ve kilometre
 async function hikaye(k,buldu){
@@ -173,9 +174,9 @@ async function hikaye(k,buldu){
   c.drawImage(geo,60,252,92,92);yaz(TUR.ad,172,313,'600 46px '+N,RENK);
   c.drawImage(logo,760,274,260,260*logo.height/logo.width);
   yaz(T.soru[0],60,440,'600 92px '+S,'#F7F4EF');yaz(T.soru[1],60,540,'600 92px '+S,RENK);
-  // fotoğraf: 1080×760 alana kırpılır
-  const H=760,o=Math.max(1080/foto.width,H/foto.height),w=1080/o,h=H/o;c.drawImage(foto,(foto.width-w)/2,(foto.height-h)*.55,w,h,0,600,1080,H);
-  yaz(yaz_(buldu?T.g0:T.g1,{m:mesafe(k)}),60,1475,'600 84px '+S,'#F7F4EF');yaz(T.g2,60,1540,'400 44px '+N,'#C9CCC6');
+  // fotoğraf: 1080×730 alana kırpılır
+  const H=730,o=Math.max(1080/foto.width,H/foto.height),w=1080/o,h=H/o;c.drawImage(foto,(foto.width-w)/2,(foto.height-h)*.55,w,h,0,600,1080,H);
+  const oynandi=k!==undefined;yaz(oynandi?yaz_(buldu?T.g0:T.g1,{m:mesafe(k)}):T.gs,60,1432,'600 84px '+S,'#F7F4EF');yaz(oynandi?T.g2:T.gs2,60,1496,'400 44px '+N,'#C9CCC6');yaz(TUR.site,60,1560,'600 40px '+N,RENK);
   return new Promise((t_,r)=>t.toBlob(b=>b?t_(b):r(),'image/png'));
 }
 function turlar(){$('ny-tur').replaceChildren(...F.map(x=>{const k=kayit.al(x.id),b=el('button',{type:'button',onclick:()=>ac(x)},el('img',{src:x.k,alt:'',width:56,height:56}),el('span',{},x.gun,el('small',{textContent:k?mesafe(km(k,x.cevap)):T.oynanmadi})));b.setAttribute('aria-pressed',x===f);return b}))}
