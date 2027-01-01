@@ -149,7 +149,7 @@ footer:has(.sade) p:last-child{margin-left:0}
 .ny-not{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;margin-top:12px;font-size:14px;color:var(--s)}.ny-not a{text-decoration:underline;text-underline-offset:3px}
 .ny-son{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:34px clamp(28px,4vw,60px);margin-top:44px;scroll-margin-top:84px}
 .ny-son h2{margin-bottom:14px}.ny-son .adim{margin:0}.ny-son .adim li:last-child{padding-bottom:0}.ny-son a.v{color:var(--k);text-decoration:underline;text-underline-offset:4px;font-weight:600}
-.ny-dug{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}.ny-dug button{border:0;min-height:48px;padding:0 20px;background:#1B2320;color:var(--k)}.ny-dug button:hover{background:#28322D}.ny-dug button:first-child{background:var(--k);color:#0F1512}
+.ny-dug{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}.ny-dug button{border:0;min-height:48px;padding:0 20px;background:#1B2320;color:var(--k)}.ny-dug button:hover{background:#28322D}.ny-dug button:first-child:not(:only-child){background:var(--k);color:#0F1512}
 #ny-buyuk{width:100vw;height:100dvh;max-width:none;max-height:none;background:#060908;overflow:hidden}
 #ny-buyuk div{position:absolute;inset:0;touch-action:none;cursor:grab}#ny-buyuk img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;user-select:none;-webkit-user-drag:none}
 #ny-buyuk button{position:absolute;right:14px;top:14px;font:600 16px/1 "Plex Sans",system-ui,sans-serif;background:#0F1512e6;color:var(--k);border:1px solid #F7F4EF33;padding:0 18px;min-height:46px;cursor:pointer}
@@ -168,4 +168,5 @@ footer:has(.sade) p:last-child{margin-left:0}
 @media(max-width:780px){.ny-kart{grid-template-columns:minmax(0,1fr)}.ny-kart>img{max-height:260px}}
 @media(max-width:410px){.tepe .logo img{width:132px}.oyna{font-size:14px;padding:6px 9px;margin-right:2px}.dil.bayrak{margin-right:-6px}.dil.bayrak>*{padding:5px 6px}}
 @media(max-width:780px){body:has(.ny) #basa{display:none}}
+.ny-pay{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:28px}.ny-pay h3{flex-basis:100%;margin-bottom:6px}.ny-pay .paylas{margin:0}.ny-pay .paylas svg{width:22px;height:22px}.ny-hik{background:#F6C9A4;color:#0F1512;border:0;min-height:48px;padding:0 20px}.ny-hik:hover{background:#fff}.ny-hik:disabled{opacity:.5}
 .s-vaka{--p:#B8D0EA;--d:#234E7E}.r-vaka{color:#B8D0EA}.s-kendini{--p:#CFC3EC;--d:#4E3A8C}.r-kendini{color:#CFC3EC}.s-gundem{--p:#86292C;--d:#86292C}.r-gundem{color:#86292C}.s-nerede{--p:#F6C9A4;--d:#7A3D10}.r-nerede{color:#F6C9A4}.s-taktik{--p:#BFE3C8;--d:#24613A}.r-taktik{color:#BFE3C8}
