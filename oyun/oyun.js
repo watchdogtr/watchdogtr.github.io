@@ -181,7 +181,8 @@ async function hikaye(k,buldu){
   const oynandi=k!==undefined;yaz(oynandi?yaz_(buldu?T.g0:T.g1,{m:mesafe(k)}):T.gs,60,1432,'600 84px '+S,'#F7F4EF');yaz(oynandi?T.g2:T.gs2,60,1496,'400 44px '+N,'#C9CCC6');yaz(TUR.site,60,1560,'600 40px '+N,RENK);
   return new Promise((t_,r)=>t.toBlob(b=>b?t_(b):r(),'image/png'));
 }
-function turlar(){$('ny-tur').replaceChildren(...F.map(x=>{const k=kayit.al(x.id),b=el('button',{type:'button',onclick:()=>ac(x)},el('img',{src:x.k,alt:'',width:56,height:56}),el('span',{},x.ad,el('small',{textContent:k?mesafe(km(k,x.cevap)):T.oynanmadi})));b.setAttribute('aria-pressed',x===f);return b}))}
+function turlar(){$('ny-tur').replaceChildren(...F.map(x=>{const k=kayit.al(x.id),b=el('button',{type:'button',onclick:()=>ac(x)},el('img',{src:x.k,alt:'',width:56,height:56}),el('span',{},x.ad,el('small',{textContent:k?mesafe(km(k,x.cevap)):T.oynanmadi})));b.setAttribute('aria-pressed',x===f);return b}));
+ const t=$('ny-tur'),s=t.children[F.indexOf(f)];if(s){const a=s.getBoundingClientRect(),b=t.getBoundingClientRect();if(a.left<b.left)t.scrollLeft-=b.left-a.left+40;else if(a.right>b.right)t.scrollLeft+=a.right-b.right+40}}
 function ac(x){f=x;const k=kayit.al(f.id);tahmin=k;bitti=!!k;ara.value='';temiz();
   const i=$('ny-img');i.src=f.g;i.width=f.en;i.height=f.boy;i.alt=T.foto;$('ny-kimin').textContent=f.foto?T.kim+f.foto:'';
   turlar();alt();son();uc_(bitti?sigdir([tahmin,f.cevap]):BAS())}
