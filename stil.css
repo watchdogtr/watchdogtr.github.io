@@ -170,6 +170,8 @@ footer:has(.sade) p:last-child{margin-left:0}
 /* GeoDedektif adı: simge yanında, kutusuz */
 .ust:has(.geo){gap:12px;margin-bottom:18px}.geo{width:44px;height:44px;flex:none}.geo-ad{color:#F6C9A4;font-size:22px;letter-spacing:-.005em}
 @media(max-width:780px){.geo{width:38px;height:38px}.geo-ad{font-size:20px}}
+/* Kartın üstündeki ve altındaki boşluk göze eşit: yazının tabanından karta, karttan başlığın tepesine (Behlül, 1 Ocak 2027) */
+.bant:has(>.ny-kart){padding-top:0;padding-bottom:0}.bant.giris:has(+.bant>.ny-kart){padding-bottom:calc(clamp(28px,3.4vw,46px) + 3px)}.bant:has(>.ny-kart)+.bant{padding-top:clamp(28px,3.4vw,46px)}
 .s-vaka{--p:#B8D0EA;--d:#234E7E}.r-vaka{color:#B8D0EA}.s-kendini{--p:#CFC3EC;--d:#4E3A8C}.r-kendini{color:#CFC3EC}.s-gundem{--p:#86292C;--d:#86292C}.r-gundem{color:#86292C}.s-nerede{--p:#F6C9A4;--d:#7A3D10}.r-nerede{color:#F6C9A4}.s-taktik{--p:#BFE3C8;--d:#24613A}.r-taktik{color:#BFE3C8}/* Üst çubuk simgeleri: GeoDedektif, arama ve bayraklar aynı boyda, aynı aralıkta */
 .oyna,#ara-ac{display:flex;padding:12px 7px;background:none;border:0;color:var(--s);cursor:pointer}.oyna{margin-left:auto}.tepe nav:has(+.oyna){margin-left:auto}
 #ara-ac{margin-left:-24px}.tepe .dil{margin-left:-24px;margin-right:-7px}#ara-ac:hover,#ara-ac[aria-expanded=true]{color:var(--k)}.oyna{margin-left:0;transition:transform .15s}.oyna:hover{transform:scale(1.12)}
