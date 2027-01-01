@@ -177,9 +177,10 @@ footer:has(.sade) p:last-child{margin-left:0}
 @media(max-width:780px){.geo{width:38px;height:38px}.geo-ad{font-size:20px}}
 /* Kartın üstündeki ve altındaki boşluk göze eşit: yazının tabanından karta, karttan başlığın tepesine (Behlül, 1 Ocak 2027) */
 .bant:has(>.ny-kart){padding-top:0;padding-bottom:0}.bant.giris:has(+.bant>.ny-kart){padding-bottom:calc(clamp(28px,3.4vw,46px) + 3px)}.bant:has(>.ny-kart)+.bant{padding-top:clamp(28px,3.4vw,46px)}
-/* Alt bilgide uzun logo: ikonlara uzaklığı, ana logonun ikonlara uzaklığıyla aynı (Behlül, 1 Ocak 2027) */
-.geo-alt{display:inline-flex;align-items:center;gap:9px;color:#F6C9A4;font-weight:600;font-size:18px;line-height:1;padding:6px 0}.geo-alt svg{width:32px;height:32px;flex:none}.geo-alt:hover{color:#fff}
-@media(max-width:860px){footer p:last-child{margin-left:0}}
+/* Üst satırda uzun logo, dar ekranda yalnız ikon; alt bilgide ikon öbür ikonlarla aynı boyda (Behlül, 1 Ocak 2027) */
+.oyna span{display:none}@media(min-width:1040px){.tepe .oyna{align-items:center;gap:8px;color:#F6C9A4;font-weight:600;white-space:nowrap}.oyna span{display:block;font-size:17px;line-height:1}.tepe .oyna[aria-current]{gap:11px}.tepe .oyna:hover{transform:none;color:#fff}}
+.sosyal .geo-alt:hover svg{transform:scale(1.12)}
+@media(max-width:740px){footer p:last-child{margin-left:0}}@media(max-width:560px){footer{column-gap:16px}.sosyal a{padding:10px 7px}}
 .s-vaka{--p:#B8D0EA;--d:#234E7E}.r-vaka{color:#B8D0EA}.s-kendini{--p:#CFC3EC;--d:#4E3A8C}.r-kendini{color:#CFC3EC}.s-gundem{--p:#86292C;--d:#86292C}.r-gundem{color:#86292C}.s-nerede{--p:#F6C9A4;--d:#7A3D10}.r-nerede{color:#F6C9A4}.s-taktik{--p:#BFE3C8;--d:#24613A}.r-taktik{color:#BFE3C8}/* Üst çubuk simgeleri: GeoDedektif, arama ve bayraklar aynı boyda, aynı aralıkta */
 .oyna,#ara-ac{display:flex;padding:12px 7px;background:none;border:0;color:var(--s);cursor:pointer}.oyna{margin-left:auto}.tepe nav:has(+.oyna){margin-left:auto}
 #ara-ac{margin-left:-24px}.tepe .dil{margin-left:-24px;margin-right:-7px}#ara-ac:hover,#ara-ac[aria-expanded=true]{color:var(--k)}.oyna{margin-left:0;transition:transform .15s}.oyna:hover{transform:scale(1.12)}
