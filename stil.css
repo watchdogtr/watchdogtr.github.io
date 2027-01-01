@@ -156,17 +156,30 @@ footer:has(.sade) p:last-child{margin-left:0}
 @media(max-width:860px){.ny-sah{grid-template-columns:minmax(0,1fr);height:auto;gap:10px}.ny-foto{height:auto}.ny-foto img{position:static;height:auto;max-height:54svh}.ny-har{height:min(66svh,560px)}.ny-son{grid-template-columns:minmax(0,1fr);margin-top:34px}
 .ny{padding-inline:0}.ny>:not(.ny-sah){margin-inline:18px}.ny-tur{margin-right:0!important}.ny-alt{padding-inline:18px}.ny-alt.sonuc button{padding:0 16px}}
 @media(min-width:1000px){.ny-ust{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 40px;align-items:end;margin-bottom:20px}.ny-tur{margin:0}}
-/* Üst çubuktaki düğme: bilgisayarda menünün yanında, telefonda bayrakların solunda */
-.oyna{background:#F6C9A4;color:#0F1512;font-weight:600;font-size:16px;padding:8px 14px;white-space:nowrap;line-height:1.3}.oyna:hover,.oyna[aria-current]{background:var(--k)}
-.tepe nav:has(+.oyna){margin-left:auto}
-@media(max-width:780px){.oyna{order:1;margin-left:auto;margin-right:8px;font-size:15px;padding:6px 11px}.tepe .dil{order:2;margin-left:0}.tepe nav{order:3}.tepe nav:has(+.oyna){margin-left:0}}
 /* Ana sayfa kartı */
 .ny-kart{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);background:#18201C;color:var(--m)}.ny-kart:hover{background:#202A25}
 .ny-kart>img{width:100%;height:100%;max-height:420px;object-fit:cover}.ny-kic{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(24px,4vw,52px)}
 .ny-kart strong{font:600 clamp(28px,3.4vw,44px)/1.12 "Plex Serif",Georgia,serif;color:var(--k);text-wrap:balance}.ny-kart strong b{color:#F6C9A4;font-weight:600}.ny-kme{margin-top:14px;font-size:18px;line-height:1.5}
 .ny-oyna{margin-top:24px;background:#F6C9A4;color:#0F1512;font-weight:600;padding:13px 26px}.ny-kart:hover .ny-oyna{background:#fff}
 @media(max-width:780px){.ny-kart{grid-template-columns:minmax(0,1fr)}.ny-kart>img{max-height:260px}}
-@media(max-width:410px){.tepe .logo img{width:132px}.oyna{font-size:14px;padding:6px 9px;margin-right:2px}.dil.bayrak{margin-right:-6px}.dil.bayrak>*{padding:5px 6px}}
+@media(max-width:410px){.tepe .logo img{width:132px}}
 @media(max-width:780px){body:has(.ny) #basa{display:none}}
 .ny-pay{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:28px}.ny-pay h3{flex-basis:100%;margin-bottom:6px}.ny-pay .paylas{margin:0}.ny-pay .paylas svg{width:22px;height:22px}.ny-hik{background:#F6C9A4;color:#0F1512;border:0;min-height:48px;padding:0 20px}.ny-hik:hover{background:#fff}.ny-hik:disabled{opacity:.5}
-.s-vaka{--p:#B8D0EA;--d:#234E7E}.r-vaka{color:#B8D0EA}.s-kendini{--p:#CFC3EC;--d:#4E3A8C}.r-kendini{color:#CFC3EC}.s-gundem{--p:#86292C;--d:#86292C}.r-gundem{color:#86292C}.s-nerede{--p:#F6C9A4;--d:#7A3D10}.r-nerede{color:#F6C9A4}.s-taktik{--p:#BFE3C8;--d:#24613A}.r-taktik{color:#BFE3C8}
+/* GeoDedektif adı: simge yanında, kutusuz */
+.ust:has(.geo){gap:12px;margin-bottom:18px}.geo{width:44px;height:44px;flex:none}.geo-ad{color:#F6C9A4;font-size:22px;letter-spacing:-.005em}
+@media(max-width:780px){.geo{width:38px;height:38px}.geo-ad{font-size:20px}}
+.s-vaka{--p:#B8D0EA;--d:#234E7E}.r-vaka{color:#B8D0EA}.s-kendini{--p:#CFC3EC;--d:#4E3A8C}.r-kendini{color:#CFC3EC}.s-gundem{--p:#86292C;--d:#86292C}.r-gundem{color:#86292C}.s-nerede{--p:#F6C9A4;--d:#7A3D10}.r-nerede{color:#F6C9A4}.s-taktik{--p:#BFE3C8;--d:#24613A}.r-taktik{color:#BFE3C8}/* Üst çubuk simgeleri: GeoDedektif, arama ve bayraklar aynı boyda, aynı aralıkta */
+.oyna,#ara-ac{display:flex;padding:12px 7px;background:none;border:0;color:var(--s);cursor:pointer}.oyna{margin-left:auto}.tepe nav:has(+.oyna){margin-left:auto}
+#ara-ac{margin-left:-24px}.tepe .dil{margin-left:-24px;margin-right:-7px}#ara-ac:hover,#ara-ac[aria-expanded=true]{color:var(--k)}.oyna{margin-left:0;transition:transform .15s}.oyna:hover{transform:scale(1.12)}
+.oyna[aria-current] svg{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px #F6C9A4;border-radius:50%}
+#ara{position:absolute;top:100%;left:0;right:0;background:var(--bg);border-top:1px solid var(--c);border-bottom:1px solid var(--c);padding:22px max(5vw,18px,calc(50vw - 620px)) 26px;max-height:calc(100dvh - 68px);overflow:auto;overscroll-behavior:contain;box-shadow:0 24px 40px #0008}#ara[hidden]{display:none}
+#ara form{display:flex;gap:8px;border-bottom:2px solid var(--k);max-width:820px}#ara-kutu{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--k);font:600 clamp(21px,2.6vw,28px)/1.3 "Plex Serif",Georgia,serif;padding:8px 0;border-radius:0;-webkit-appearance:none;appearance:none}#ara-kutu::placeholder{color:var(--s);opacity:1}#ara-kutu::-webkit-search-cancel-button{display:none}
+#ara form:focus-within{border-color:#F6C9A4}#ara-kapat{background:none;border:0;color:var(--s);padding:10px;margin-right:-10px;cursor:pointer;display:flex;align-items:center}#ara-kapat:hover{color:var(--k)}
+#ara-say{margin:14px 0 0;color:var(--s);font-size:15px}#ara-say:empty{display:none}#ara-liste{list-style:none;margin:6px 0 0;padding:0;max-width:820px}
+#ara-liste a{display:grid;grid-template-columns:150px minmax(0,1fr);gap:2px 20px;padding:16px 0;border-top:1px solid var(--c);color:var(--m)}#ara-liste li:first-child a{border-top:0}#ara-liste a>*{grid-column:2}
+#ara-liste .tur{grid-column:1;grid-row:1/4;justify-self:start;align-self:start;font-size:14px;font-weight:600;line-height:1.35}#ara-liste .tur:not(.sekme){color:var(--s);padding:4px 0}
+#ara-liste b{font-size:19px;color:var(--k);line-height:1.35}#ara-liste .soru{color:var(--k)}#ara-liste .par{font-size:15.5px;line-height:1.5;color:var(--s)}#ara-liste a:hover b{text-decoration:underline;text-underline-offset:4px}#ara-liste mark{background:none;color:#F6C9A4}
+@media(max-width:780px){.oyna{order:1;margin-left:auto;padding:5px 8px}#ara-ac{order:1;margin-left:0;padding:5px 8px}.tepe .dil{order:2;gap:0;margin-left:0;margin-right:-8px}.tepe nav{order:3}.tepe nav:has(+.oyna){margin-left:0}
+#ara{padding-top:14px;max-height:calc(100dvh - 98px)}.tepe.dar #ara{max-height:calc(100dvh - 48px)}#ara-liste a{grid-template-columns:minmax(0,1fr)}#ara-liste a>*,#ara-liste .tur{grid-column:1;grid-row:auto}#ara-liste .tur.sekme{margin-bottom:6px}#ara-liste .tur:not(.sekme){padding:0}}
+@media(max-width:410px){.oyna,#ara-ac,.dil.bayrak>*{padding:5px 6px}.tepe .dil{margin-right:-6px}}
+@media(prefers-reduced-motion:reduce){.oyna{transition:none}}@media print{#ara,#ara-ac{display:none}}

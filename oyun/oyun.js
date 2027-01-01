@@ -167,10 +167,10 @@ function paylas(k,buldu){
 // Instagram hikâyesi için 1080×1920 görsel: fotoğraf ve kilometre
 async function hikaye(k,buldu){
   const al=s=>new Promise((t,r)=>{const i=new Image();i.onload=()=>t(i);i.onerror=r;i.src=s}),x=f;
-  const[foto,logo]=await Promise.all([al(x.g),al('/g/logo.svg'),document.fonts.load('600 90px "Plex Serif"'),document.fonts.load('600 40px "Plex Sans"')]);
+  const[foto,logo,geo]=await Promise.all([al(x.g),al('/g/logo.svg'),al('data:image/svg+xml,'+encodeURIComponent(TUR.geo.replace('width="24" height="24"','width="240" height="240"'))),document.fonts.load('600 90px "Plex Serif"'),document.fonts.load('600 40px "Plex Sans"')]);
   const t=document.createElement('canvas');t.width=1080;t.height=1920;const c=t.getContext('2d'),S='"Plex Serif",serif',N='"Plex Sans",sans-serif',yaz=(m,a,b,fo,r,en=960)=>{c.fillStyle=r;let q=+fo.match(/(\d+)px/)[1];c.font=fo;while(c.measureText(m).width>en)c.font=fo.replace(/\d+px/,--q+'px');c.fillText(m,a,b)};
   c.fillStyle='#0F1512';c.fillRect(0,0,1080,1920);c.textBaseline='alphabetic';
-  c.font='600 40px '+N;c.fillStyle=RENK;c.fillRect(60,262,c.measureText(TUR.ad).width+44,70);yaz(TUR.ad,82,311,'600 40px '+N,'#0F1512');
+  c.drawImage(geo,60,252,92,92);yaz(TUR.ad,172,313,'600 46px '+N,RENK);
   c.drawImage(logo,760,274,260,260*logo.height/logo.width);
   yaz(T.soru[0],60,440,'600 92px '+S,'#F7F4EF');yaz(T.soru[1],60,540,'600 92px '+S,RENK);
   // fotoğraf: 1080×760 alana kırpılır

@@ -96,4 +96,29 @@ if(bulpen){
   bulpen.querySelector('.bulkap').addEventListener('click',kapa);
   addEventListener('keydown',e=>{if(e.key==='Escape'&&!bulpen.hidden&&!kutu.open)kapa()});
 }
+
+// Site içi arama. Dizin ilk açılışta iner; aranan sözcük tarayıcıdan çıkmaz.
+{const ac=document.getElementById('ara-ac'),p=document.getElementById('ara');if(ac&&p){
+  const kutu=document.getElementById('ara-kutu'),say=document.getElementById('ara-say'),liste=document.getElementById('ara-liste'),T=JSON.parse(p.dataset.t);let D,yuk;
+  // Harf sayısı değişmeden sadeleşir; böylece bulunan yer asıl metinde de aynı sıradadır. “gozluk” yazan da “gözlük”ü bulur.
+  const H={'ı':'i','İ':'i','I':'i','ş':'s','Ş':'s','ğ':'g','Ğ':'g','ü':'u','Ü':'u','ö':'o','Ö':'o','ç':'c','Ç':'c','â':'a','Â':'a','î':'i','Î':'i','û':'u','Û':'u','’':"'",'‘':"'"},sade=s=>s.replace(/[^\0-\x7f]|I/g,h=>H[h]||h).replace(/[A-Z]/g,h=>h.toLowerCase());
+  const indir=()=>yuk||=fetch(p.dataset.veri).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{D=j.map(x=>({x,a:sade(x[2]),q:sade(x[3]),m:sade(x[5])}));ara()}).catch(()=>{yuk=0;say.textContent=T.hata});
+  const bas=(t,s)=>{let i=-1;while((i=t.indexOf(s,i+1))>=0)if(!i||!/[a-z0-9]/.test(t[i-1]))return i;return-1};
+  const isaretle=(t,S)=>{const s=sade(t),y=[];for(const k of S){let i=-1;while((i=s.indexOf(k,i+1))>=0)if(!i||!/[a-z0-9]/.test(s[i-1]))y.push([i,i+k.length])}
+    y.sort((a,b)=>a[0]-b[0]);const f=document.createDocumentFragment();let n=0;for(const[a,b]of y){if(a<n)continue;const m=document.createElement('mark');m.textContent=t.slice(a,b);f.append(t.slice(n,a),m);n=b}f.append(t.slice(n));return f};
+  const parca=(r,S)=>{const t=r.x[5],i=Math.min(...S.map(s=>bas(r.m,s)).filter(i=>i>=0),1e9);if(i===1e9||i<90)return t.length>150?t.slice(0,t.lastIndexOf(' ',150))+' …':t;
+    const a=t.indexOf(' ',i-60)+1,b=t.lastIndexOf(' ',a+150);return'… '+t.slice(a,a+150>=t.length?t.length:b)+(a+150>=t.length?'':' …')};
+  function ara(){if(!D)return;const s=kutu.value.trim(),S=sade(s).split(/\s+/).filter(Boolean);liste.replaceChildren();if(sade(s).length<2)return say.textContent='';
+    const R=D.map((r,n)=>{let p=0;for(const k of S){const a=bas(r.a,k),q=bas(r.q,k),m=bas(r.m,k);if(a<0&&q<0&&m<0)return;p+=a>=0?6:q>=0?4:1}return{...r,p,n}}).filter(Boolean).sort((a,b)=>b.p-a.p||a.n-b.n);
+    say.textContent=R.length?R.length===1?T.bir:T.cok.replace('{n}',R.length):T.yok.replace('{s}',s);
+    for(const r of R){const[tur,snf,ad,soru,u]=r.x,li=document.createElement('li'),a=document.createElement('a'),e=(t,c,...k)=>{const o=document.createElement(t);if(c)o.className=c;o.append(...k);a.append(o)};a.href=u;
+      e('span','tur'+(snf?' sekme '+snf:''),tur);e('b','',isaretle(ad,S));if(soru)e('span','soru',isaretle(soru,S));e('span','par',isaretle(parca(r,S),S));li.append(a);liste.append(li)}}
+  const kapa=o=>{if(p.hidden)return;p.hidden=true;ac.setAttribute('aria-expanded','false');if(o)ac.focus()};
+  ac.onclick=()=>{if(!p.hidden)return kapa(1);p.hidden=false;ac.setAttribute('aria-expanded','true');kutu.focus();kutu.select();indir()};
+  document.getElementById('ara-kapat').onclick=()=>kapa(1);
+  kutu.oninput=ara;p.querySelector('form').onsubmit=e=>{e.preventDefault();const a=liste.querySelector('a');if(a)a.click()};
+  p.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();return kapa(1)}if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;
+    const A=[kutu,...liste.querySelectorAll('a')],i=A.indexOf(document.activeElement)+(e.key==='ArrowDown'?1:-1);if(A[i]){e.preventDefault();A[i].focus()}};
+  document.addEventListener('click',e=>{if(!e.target.closest('.tepe')||e.target.closest('#ara-liste a'))kapa()});
+}}
 }
