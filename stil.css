@@ -156,9 +156,12 @@ footer:has(.sade) p:last-child{margin-left:0}
 #ny-buyuk button{position:absolute;right:14px;top:14px;font:600 16px/1 "Plex Sans",system-ui,sans-serif;background:#0F1512e6;color:var(--k);border:1px solid #F7F4EF33;padding:0 18px;min-height:46px;cursor:pointer}
 @media(max-width:860px){.ny-sah{grid-template-columns:minmax(0,1fr);height:auto;gap:10px}.ny-foto{height:auto}.ny-foto img{position:static;height:auto;max-height:54svh}.ny-har{height:min(66svh,560px)}.ny-son{grid-template-columns:minmax(0,1fr);grid-template-rows:none;margin-top:34px;gap:28px}.ny-yol{grid-column:auto;grid-row:auto}
 .ny{padding-inline:0}.ny>:not(.ny-sah){margin-inline:18px}.ny-tur{margin-right:0!important}.ny-alt{padding-inline:18px}}
-/* Kartlar başlığın altında tek satır durur, sığmayınca yana kayar; fareyle kaydırılabilsin diye ince çubuk görünür */
+/* Kartlar başlığın altında tek satır durur, sığmayınca yana kayar; fareyle oklardan kaydırılır */
 @media(min-width:861px){.ny-ust .ust{margin-bottom:12px}.ny-tur{margin:18px -3px 15px}}
-@media(hover:hover) and (pointer:fine){.ny-tur{scrollbar-width:thin;scrollbar-color:#4A564F #0000}}
+/* Yana kaydırma okları (Behlül, 1 Ocak 2027); dokunmatik ekranda parmakla kayar, ok çıkmaz */
+.ny-kay{position:relative}.ny .ny-kay>button{display:none}
+@media(hover:hover) and (pointer:fine){.ny .ny-kay>button:not([hidden]){position:absolute;top:3px;height:56px;width:110px;border:0;padding:0 3px;display:flex;align-items:center;color:#0F1512}.ny-kay>button svg{width:40px;height:40px;padding:9px;background:var(--k);border-radius:50%}.ny-kay>button:hover svg{background:var(--p)}
+.ny .ny-kay>.s{right:-3px;justify-content:flex-end;background:linear-gradient(90deg,#0F151200,#0F1512 62%)}.ny .ny-kay>.o{left:-3px;background:linear-gradient(270deg,#0F151200,#0F1512 62%)}}
 /* Ana sayfa kartı */
 .ny-kart{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);background:#18201C;color:var(--m)}.ny-kart:hover{background:#202A25}
 .ny-kart>img{width:100%;height:100%;max-height:420px;object-fit:cover}.ny-kic{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(24px,4vw,52px)}

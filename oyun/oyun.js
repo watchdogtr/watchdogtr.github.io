@@ -182,7 +182,10 @@ async function hikaye(k,buldu){
   return new Promise((t_,r)=>t.toBlob(b=>b?t_(b):r(),'image/png'));
 }
 function turlar(){$('ny-tur').replaceChildren(...F.map(x=>{const k=kayit.al(x.id),b=el('button',{type:'button',onclick:()=>ac(x)},el('img',{src:x.k,alt:'',width:56,height:56}),el('span',{},x.ad,el('small',{textContent:k?mesafe(km(k,x.cevap)):T.oynanmadi})));b.setAttribute('aria-pressed',x===f);return b}));
- const t=$('ny-tur'),s=t.children[F.indexOf(f)];if(s){const a=s.getBoundingClientRect(),b=t.getBoundingClientRect();if(a.left<b.left)t.scrollLeft-=b.left-a.left+40;else if(a.right>b.right)t.scrollLeft+=a.right-b.right+40}}
+ const t=$('ny-tur'),s=t.children[F.indexOf(f)];if(s){const a=s.getBoundingClientRect(),b=t.getBoundingClientRect();if(a.left<b.left)t.scrollLeft-=b.left-a.left+90;else if(a.right>b.right)t.scrollLeft+=a.right-b.right+90}oklar()}
+// kart satırının okları: yalnızca o yönde görünmeyen kart varsa
+function oklar(){const t=$('ny-tur'),[o,s]=t.parentNode.querySelectorAll(':scope>button');o.hidden=t.scrollLeft<4;s.hidden=t.scrollLeft>t.scrollWidth-t.clientWidth-4}
+{const t=$('ny-tur');t.addEventListener('scroll',oklar,{passive:true});addEventListener('resize',oklar);t.parentNode.querySelectorAll(':scope>button').forEach((b,i)=>b.onclick=()=>t.scrollBy({left:(i?1:-1)*t.clientWidth*.7,behavior:az?'auto':'smooth'}))}
 function ac(x){f=x;const k=kayit.al(f.id);tahmin=k;bitti=!!k;ara.value='';temiz();
   const i=$('ny-img');i.src=f.g;i.width=f.en;i.height=f.boy;i.alt=T.foto;$('ny-kimin').textContent=f.foto?T.kim+f.foto:'';
   turlar();alt();son();uc_(bitti?sigdir([tahmin,f.cevap]):BAS())}
