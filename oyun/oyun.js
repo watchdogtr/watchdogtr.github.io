@@ -89,7 +89,7 @@ function uc_(h){ // görünümü yumuşak değiştirir
   const t0=performance.now(),d=1000;const ad=t=>{const k=Math.min(1,(t-t0)/d),e=k<.5?4*k**3:1-(-2*k+2)**3/2;
     v.s=Math.exp(Math.log(b.s)+(Math.log(h.s)-Math.log(b.s))*e);const q=Math.abs(1/h.s-1/b.s)<1e-9?e:(1/v.s-1/b.s)/(1/h.s-1/b.s);
     v.x=b.x+(h.x-b.x)*q;v.y=b.y+(h.y-b.y)*q;sinirla();iste();if(k<1)uc=requestAnimationFrame(ad)};uc=requestAnimationFrame(ad)}
-function sigdir(P,enc=1.2e5,us=70,al=130,ya=50){const x=P.map(p=>X(p[1])),y=P.map(p=>Y(p[0])),a=Math.min(...x),b=Math.max(...x),d=Math.min(...y),e=Math.max(...y);
+function sigdir(P,enc=1.2e5,us=70,al=$('ny-alt').offsetHeight+60,ya=50){const x=P.map(p=>X(p[1])),y=P.map(p=>Y(p[0])),a=Math.min(...x),b=Math.max(...x),d=Math.min(...y),e=Math.max(...y);
   const s=Math.min((W-2*ya)/Math.max(b-a,1e-9),(H-us-al)/Math.max(e-d,1e-9),enc);return{x:(a+b)/2,y:(d+e)/2+(al-us)/2/s,s}}
 const BAS=()=>sigdir([[31,-11],[57,46]],1e9,0,60,0);
 
@@ -136,7 +136,11 @@ $('ny-ara').addEventListener('submit',e=>{e.preventDefault();const p=koordinat(a
 // tur
 function alt(){
   const a=$('ny-alt'),yaz=(h,d,is)=>{a.className='ny-alt'+(bitti?' sonuc':'');const p=document.createElement('p');p.append(...[].concat(h));a.replaceChildren(p);if(d){const b=document.createElement('button');b.type='button';b.id='ny-onay';b.textContent=d;b.onclick=is;a.append(b)}};
-  if(bitti){const k=km(tahmin,f.cevap),b=document.createElement('b');b.textContent=mesafe(k);return yaz([b,yorum(k)],T.nasil,()=>$('ny-son').scrollIntoView({behavior:az?'auto':'smooth'}))}
+  if(bitti){const k=km(tahmin,f.cevap),b=document.createElement('b');b.textContent=mesafe(k);yaz([b,yorum(k)]);
+    // “Tahmin et”e çift dokunan yeni düğmeye basmış olmasın
+    const oteki=F.find(x=>x!==f&&!kayit.al(x.id)),t=performance.now(),d=el('div',{className:'ny-dug'}),dg=(m,is)=>d.append(el('button',{type:'button',textContent:m,onclick:()=>performance.now()-t>500&&is()}));
+    if(oteki)dg(T.baska,()=>{ac(oteki);$('ny').scrollIntoView({behavior:az?'auto':'smooth'})});
+    dg(T.yeniden,()=>{kayit.yaz(f.id);ac(f)});return a.append(d)}
   if(tahmin)return yaz(T.emin,T.onay,onayla);
   yaz(T.dokun);
 }
@@ -146,11 +150,9 @@ function onayla(){bitti=true;kayit.yaz(f.id,tahmin.map(q=>+q.toFixed(5)));
 function el(t,o={},...k){const e=document.createElement(t);Object.assign(e,o);e.append(...k);return e}
 function son(){
   const s=$('ny-son');s.hidden=false;s.classList.toggle('bos',!bitti);if(!bitti)return s.replaceChildren(paylas());
-  const k=km(tahmin,f.cevap),buldu=k<2,oteki=F.find(x=>x!==f&&!kayit.al(x.id)),d=el('div',{className:'ny-dug'}),basa=()=>$('ny').scrollIntoView({behavior:az?'auto':'smooth'});
-  if(oteki)d.append(el('button',{type:'button',textContent:T.baska,onclick:()=>{ac(oteki);basa()}}));
-  d.append(el('button',{type:'button',textContent:T.yeniden,onclick:()=>{kayit.yaz(f.id);ac(f);basa()}}));
+  const k=km(tahmin,f.cevap),buldu=k<2;
   const o=el('ol',{className:'adim s-nerede'});for(const[b,m]of f.adim)o.append(el('li',{},el('h3',{textContent:b}),el('p',{textContent:m})));
-  s.replaceChildren(el('div',{},el('h2',{textContent:f.yer}),el('p',{textContent:f.giris})),el('div',{className:'ny-yol'},o),el('div',{},el('p',{},el('a',{className:'v',href:f.video,textContent:yaz_(T.izle,{v:f.ad})})),paylas(k,buldu),d));
+  s.replaceChildren(el('div',{},el('h2',{textContent:f.yer}),el('p',{textContent:f.giris})),el('div',{className:'ny-yol'},o),el('div',{},el('p',{},el('a',{className:'v',href:f.video,textContent:yaz_(T.izle,{v:f.ad})})),paylas(k,buldu)));
 }
 // Paylaşım: düz bağlantılar, dış betik yok. Cevap ne metinde ne görselde geçer.
 function paylas(k,buldu){
@@ -160,7 +162,7 @@ function paylas(k,buldu){
   for(const[i,n,h]of[['whatsapp','WhatsApp','https://wa.me/?text='+b+'%20'+u],['x','X','https://x.com/intent/tweet?text='+b+'%0A'+u],['facebook','Facebook','https://www.facebook.com/sharer/sharer.php?u='+u],['linkedin','LinkedIn','https://www.linkedin.com/sharing/share-offsite/?url='+u]]){
     const a=el('a',{href:h,target:'_blank',rel:'noopener',title:yaz_(T.ile,{n})});a.setAttribute('aria-label',a.title);a.innerHTML=svg(i);p.append(a)}
   const kop=el('button',{type:'button',title:T.bagla,onclick:()=>navigator.clipboard.writeText(metin+' '+adres).then(()=>de(T.kop)).catch(()=>{})});kop.setAttribute('aria-label',T.bagla);kop.innerHTML=TUR.bag;p.append(kop,o);
-  hikaye(k,buldu).then(blob=>{const d=new File([blob],'geodedektif-'+x.id+'.png',{type:'image/png'}),cep=matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[d]});
+  hikaye(k,buldu).then(blob=>{const d=new File([blob],TUR.ad.toLowerCase()+'-'+x.id+'.png',{type:'image/png'}),cep=matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[d]});
     h.disabled=false;
     h.onclick=()=>{if(cep)return navigator.share({files:[d],title:''}).catch(()=>{});const a=el('a',{href:URL.createObjectURL(blob),download:d.name});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);de(T.indi)}}).catch(()=>h.remove());
   return el('div',{className:'ny-pay'},el('h3',{textContent:oynandi?T.paylas:T.paybu}),p);
