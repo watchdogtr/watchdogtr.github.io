@@ -102,4 +102,70 @@ span.r-gundem{color:#F7F4EF;background:linear-gradient(#0000 14%,#86292C 14% 97%
 .dil.bayrak{gap:4px}.dil.bayrak>*{padding:12px 7px;display:flex}.dil.bayrak a:hover{color:var(--k)}.bay{display:block}
 .paylas{display:flex;align-items:center;gap:2px;margin:12px 0 0 0;color:var(--m);font-size:15px}.paylas>span{color:var(--s);margin-right:8px}.paylas :is(a,button){display:flex;padding:11px;color:inherit;background:none;border:0;cursor:pointer}.paylas :is(a,button):hover{color:var(--k)}.paylas svg{width:20px;height:20px;display:block}.paylas .pay,.paylas .cep .kop{display:none}.paylas .cep .pay{display:block}.paylas output{color:var(--s);margin-left:4px}.metin .paylas{margin:-12px 0 16px}.metin>.paylas>span{margin-right:4px}
 @media(max-width:780px){.dil.bayrak>*{padding:5px 8px}}
+
+/* E-posta bülteni (bulten.py; Behlül, 31 Aralık 2026): ana sayfa ortası, alt bilgi, açılır pencere */
+.bulten{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:28px clamp(28px,6vw,90px);align-items:center}
+.bul label{display:block;font-weight:600;font-size:15px;color:var(--k);margin-bottom:8px}.bul>div{display:flex}
+.bul input[type=email]{flex:1;font:17px/1.2 "Plex Sans",system-ui,sans-serif;color:#0F1512;background:var(--k);border:0;border-radius:0;padding:0 14px;height:50px}.bul input::placeholder{color:#626A64;opacity:1}
+.bul button{font:600 17px/1 "Plex Sans",system-ui,sans-serif;color:#0F1512;background:#D9AEB8;border:0;border-radius:0;padding:0 20px;height:50px;cursor:pointer;white-space:nowrap}.bul button:hover{background:#EBCBD2}.bul button:disabled{opacity:.6;cursor:default}
+.bul :is(input,button):focus-visible,.bulkap:focus-visible{outline:2px solid var(--k);outline-offset:3px}.bul .bal{position:absolute;left:-9999px;width:1px;height:1px}
+.bul .kucuk{font-size:14px;line-height:1.5;color:var(--s);margin-top:10px}.bul .kucuk a{color:var(--m);text-decoration:underline;text-underline-offset:3px;padding:0;display:inline}
+.bul .son{font-weight:600;font-size:16px;line-height:1.45;color:var(--k)}.bul .son:not(:empty){margin-top:12px}.bul.oldu>:not(.son){display:none}.bul.oldu .son{margin:0;font-size:18px}
+footer .sade{flex:0 1 400px;margin-inline:auto}.sade label{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}.bul.sade input[type=email],.bul.sade button{height:44px;font-size:16px}.bul.sade button{padding:0 16px}footer .sade p.son{margin-left:0;font-size:15px}
+footer:has(.sade) p:last-child{margin-left:0}
+/* Bilgisayarda form, ikonlarla “Hazırlayan” arasındaki boşluğun ortasında (Behlül, 31 Aralık 2026) */
+@media(min-width:1021px){footer:has(.sade){column-gap:16px}footer .sade{flex-basis:330px}}
+@media(max-width:1020px){footer .sade{order:3;flex:1 0 100%;margin:0}footer .sade>*{max-width:480px}footer:has(.sade) p:last-child{margin-left:auto}}@media(max-width:560px){footer:has(.sade) p:last-child{margin-left:0;order:4}}
+.bulhak p+p{margin-top:14px}.bulhak{max-width:44em}
+#bulpen{position:fixed;z-index:6;right:22px;bottom:calc(22px + env(safe-area-inset-bottom));width:420px;max-width:calc(100vw - 44px);max-height:calc(100dvh - 44px);overflow:auto;background:#1B2320;border:1px solid #F7F4EF33;box-shadow:0 18px 60px #000a;padding:26px;animation:bulac .3s ease}#bulpen h2{font-size:26px;margin:0 70px 10px 0}#bulpen>p{font-size:16px;line-height:1.5;margin-bottom:18px}
+.bulkap{position:absolute;top:14px;right:14px;font:600 15px/1 "Plex Sans",system-ui,sans-serif;color:var(--k);background:none;border:0;padding:12px;min-height:44px;cursor:pointer}
+@keyframes bulac{from{opacity:0;transform:translateY(12px)}}@media(prefers-reduced-motion:reduce){#bulpen{animation:none}}@media print{#bulpen{display:none}}
+@media(max-width:780px){.bulten{grid-template-columns:1fr}#bulpen{right:0;left:0;bottom:0;width:auto;max-width:none;border-width:1px 0 0;padding:22px max(5vw,18px) calc(22px + env(safe-area-inset-bottom))}}
+/* Nerede? oyunu */
+.ny{--p:#F6C9A4;padding:clamp(22px,3vw,40px) max(5vw,18px,calc(50vw - 620px)) clamp(40px,5vw,72px)}
+.ny .ust{margin-bottom:12px}.ny h1{font-size:clamp(30px,4vw,50px)}.ny h1 b{color:var(--p);font-weight:600}
+.ny .giz{font-size:17px;line-height:1.5;margin:10px 0 0;max-width:44em}
+.ny :is(button,input){font:600 16px/1.2 "Plex Sans",system-ui,sans-serif;border-radius:0}.ny button{cursor:pointer}
+.ny :is(button,input,canvas,a):focus-visible,#ny-buyuk button:focus-visible{outline:2px solid var(--k);outline-offset:3px}
+.ny-tur{display:flex;gap:10px;margin:22px 0 18px;overflow-x:auto;scrollbar-width:none;padding:3px}
+.ny-tur button{flex:none;display:flex;align-items:center;gap:12px;background:#18201C;color:var(--k);border:0;padding:0 18px 0 0;min-height:56px;text-align:left}
+.ny-tur button:hover{background:#28322D}.ny-tur img{width:56px;height:56px;object-fit:cover}.ny-tur small{display:block;font-weight:400;font-size:14px;color:var(--s);margin-top:2px}
+.ny-tur [aria-pressed=true],.ny-tur [aria-pressed=true]:hover{background:var(--p);color:#0F1512}.ny-tur [aria-pressed=true] small{color:#3a2a1a}
+.ny-sah{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:14px;height:clamp(440px,calc(100dvh - 290px),760px)}
+.ny-foto{position:relative;background:var(--pan);border:0;padding:0;display:block;height:100%;width:100%;overflow:hidden}
+.ny-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.ny-foto span{position:absolute;left:0;bottom:0;background:#0F1512d9;color:var(--k);font-size:15px;padding:11px 14px}.ny-foto:hover span{background:var(--k);color:#0F1512}
+.ny-har{position:relative;background:#0B1317;overflow:hidden;height:100%}
+.ny-har canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair;outline-offset:-3px!important}
+.ny-ara{position:absolute;left:12px;right:68px;top:12px;max-width:380px}
+.ny-ara input{width:100%;height:46px;border:1px solid #F7F4EF33;background:#0F1512f2;color:var(--k);padding:0 14px;font-weight:400}.ny-ara input::placeholder{color:#B4BAB4;opacity:1}
+.ny-ara ul{background:#0F1512f7;border:1px solid #F7F4EF33;border-top:0}.ny-ara li button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--k);padding:12px 14px;font-weight:400}.ny-ara li button:is(:hover,:focus){background:#28322D}
+.ny-ara p{background:#0F1512f7;padding:10px 14px;font-size:15px}
+.ny-yak{position:absolute;right:12px;top:12px;display:grid;gap:1px}.ny-yak button{width:46px;height:46px;border:1px solid #F7F4EF33;background:#0F1512f2;color:var(--k);font-size:24px;line-height:1;padding:0}.ny-yak button:hover{background:var(--k);color:#0F1512}
+.ny-alt{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px 20px;background:#0F1512f2;padding:12px 14px;min-height:70px}
+.ny-alt p{line-height:1.4;font-size:16px;color:var(--k)}.ny-alt button{flex:none;background:var(--p);color:#0F1512;border:0;padding:0 22px;min-height:46px}.ny-alt button:hover{background:#fff}
+.ny-alt b{display:block;font:600 34px/1.05 "Plex Serif",Georgia,serif;color:var(--p)}
+.ny-olcek{position:absolute;right:12px;font-size:13px;color:var(--m);border-bottom:2px solid var(--m);text-align:center;line-height:1.3;pointer-events:none;text-shadow:0 0 4px #0B1317}
+.ny-not{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;margin-top:12px;font-size:14px;color:var(--s)}.ny-not a{text-decoration:underline;text-underline-offset:3px}
+.ny-son{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:34px clamp(28px,4vw,60px);margin-top:44px;scroll-margin-top:84px}
+.ny-son h2{margin-bottom:14px}.ny-son .adim{margin:0}.ny-son .adim li:last-child{padding-bottom:0}.ny-son a.v{color:var(--k);text-decoration:underline;text-underline-offset:4px;font-weight:600}
+.ny-dug{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}.ny-dug button{border:0;min-height:48px;padding:0 20px;background:#1B2320;color:var(--k)}.ny-dug button:hover{background:#28322D}.ny-dug button:first-child{background:var(--k);color:#0F1512}
+#ny-buyuk{width:100vw;height:100dvh;max-width:none;max-height:none;background:#060908;overflow:hidden}
+#ny-buyuk div{position:absolute;inset:0;touch-action:none;cursor:grab}#ny-buyuk img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;user-select:none;-webkit-user-drag:none}
+#ny-buyuk button{position:absolute;right:14px;top:14px;font:600 16px/1 "Plex Sans",system-ui,sans-serif;background:#0F1512e6;color:var(--k);border:1px solid #F7F4EF33;padding:0 18px;min-height:46px;cursor:pointer}
+@media(max-width:860px){.ny-sah{grid-template-columns:minmax(0,1fr);height:auto;gap:10px}.ny-foto{height:auto}.ny-foto img{position:static;height:auto;max-height:54svh}.ny-har{height:min(66svh,560px)}.ny-son{grid-template-columns:minmax(0,1fr);margin-top:34px}
+.ny{padding-inline:0}.ny>:not(.ny-sah){margin-inline:18px}.ny-tur{margin-right:0!important}.ny-alt{padding-inline:18px}.ny-alt.sonuc button{padding:0 16px}}
+@media(min-width:1000px){.ny-ust{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 40px;align-items:end;margin-bottom:20px}.ny-tur{margin:0}}
+/* Üst çubuktaki düğme: bilgisayarda menünün yanında, telefonda bayrakların solunda */
+.oyna{background:#F6C9A4;color:#0F1512;font-weight:600;font-size:16px;padding:8px 14px;white-space:nowrap;line-height:1.3}.oyna:hover,.oyna[aria-current]{background:var(--k)}
+.tepe nav:has(+.oyna){margin-left:auto}
+@media(max-width:780px){.oyna{order:1;margin-left:auto;margin-right:8px;font-size:15px;padding:6px 11px}.tepe .dil{order:2;margin-left:0}.tepe nav{order:3}.tepe nav:has(+.oyna){margin-left:0}}
+/* Ana sayfa kartı */
+.ny-kart{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);background:#18201C;color:var(--m)}.ny-kart:hover{background:#202A25}
+.ny-kart>img{width:100%;height:100%;max-height:420px;object-fit:cover}.ny-kic{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(24px,4vw,52px)}
+.ny-kart strong{font:600 clamp(28px,3.4vw,44px)/1.12 "Plex Serif",Georgia,serif;color:var(--k);text-wrap:balance}.ny-kart strong b{color:#F6C9A4;font-weight:600}.ny-kme{margin-top:14px;font-size:18px;line-height:1.5}
+.ny-oyna{margin-top:24px;background:#F6C9A4;color:#0F1512;font-weight:600;padding:13px 26px}.ny-kart:hover .ny-oyna{background:#fff}
+@media(max-width:780px){.ny-kart{grid-template-columns:minmax(0,1fr)}.ny-kart>img{max-height:260px}}
+@media(max-width:410px){.tepe .logo img{width:132px}.oyna{font-size:14px;padding:6px 9px;margin-right:2px}.dil.bayrak{margin-right:-6px}.dil.bayrak>*{padding:5px 6px}}
+@media(max-width:780px){body:has(.ny) #basa{display:none}}
 .s-vaka{--p:#B8D0EA;--d:#234E7E}.r-vaka{color:#B8D0EA}.s-kendini{--p:#CFC3EC;--d:#4E3A8C}.r-kendini{color:#CFC3EC}.s-gundem{--p:#86292C;--d:#86292C}.r-gundem{color:#86292C}.s-nerede{--p:#F6C9A4;--d:#7A3D10}.r-nerede{color:#F6C9A4}.s-taktik{--p:#BFE3C8;--d:#24613A}.r-taktik{color:#BFE3C8}
