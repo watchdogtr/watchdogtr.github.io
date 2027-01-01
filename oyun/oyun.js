@@ -154,7 +154,7 @@ function son(){
 }
 // Paylaşım: düz bağlantılar, dış betik yok. Cevap ne metinde ne görselde geçer.
 function paylas(k,buldu){
-  const oynandi=k!==undefined,metin=yaz_(!oynandi?T.paysor:buldu?T.pay0:T.pay,{ad:TUR.ad,g:f.gun,m:oynandi&&mesafe(k)}),adres=TUR.adres+'#'+f.id,b=encodeURIComponent(metin),u=encodeURIComponent(adres),p=el('div',{className:'paylas'}),o=el('output'),x=f,svg=i=>'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="'+TUR.logo[i]+'"/></svg>',de=m=>{o.textContent=m;setTimeout(()=>o.textContent='',2500)};
+  const oynandi=k!==undefined,metin=yaz_(!oynandi?T.paysor:buldu?T.pay0:T.pay,{ad:TUR.ad,v:f.ad,m:oynandi&&mesafe(k)}),adres=TUR.adres+'#'+f.id,b=encodeURIComponent(metin),u=encodeURIComponent(adres),p=el('div',{className:'paylas'}),o=el('output'),x=f,svg=i=>'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="'+TUR.logo[i]+'"/></svg>',de=m=>{o.textContent=m;setTimeout(()=>o.textContent='',2500)};
   // Instagram: web sayfası hikâye ekranını doğrudan açamaz (yalnızca uygulamalar açabilir). Telefonda görselle paylaşım menüsü açılır; title boş ve metinsiz olmalı, yoksa Instagram “Hikâye” seçeneğini göstermeyebiliyor.
   const h=el('button',{type:'button',disabled:true,title:T.ig,innerHTML:svg('instagram')});h.setAttribute('aria-label',T.ig);p.append(h);
   for(const[i,n,h]of[['whatsapp','WhatsApp','https://wa.me/?text='+b+'%20'+u],['x','X','https://x.com/intent/tweet?text='+b+'%0A'+u],['facebook','Facebook','https://www.facebook.com/sharer/sharer.php?u='+u],['linkedin','LinkedIn','https://www.linkedin.com/sharing/share-offsite/?url='+u]]){
@@ -179,7 +179,7 @@ async function hikaye(k,buldu){
   const oynandi=k!==undefined;yaz(oynandi?yaz_(buldu?T.g0:T.g1,{m:mesafe(k)}):T.gs,60,1432,'600 84px '+S,'#F7F4EF');yaz(oynandi?T.g2:T.gs2,60,1496,'400 44px '+N,'#C9CCC6');yaz(TUR.site,60,1560,'600 40px '+N,RENK);
   return new Promise((t_,r)=>t.toBlob(b=>b?t_(b):r(),'image/png'));
 }
-function turlar(){$('ny-tur').replaceChildren(...F.map(x=>{const k=kayit.al(x.id),b=el('button',{type:'button',onclick:()=>ac(x)},el('img',{src:x.k,alt:'',width:56,height:56}),el('span',{},x.gun,el('small',{textContent:k?mesafe(km(k,x.cevap)):T.oynanmadi})));b.setAttribute('aria-pressed',x===f);return b}))}
+function turlar(){$('ny-tur').replaceChildren(...F.map(x=>{const k=kayit.al(x.id),b=el('button',{type:'button',onclick:()=>ac(x)},el('img',{src:x.k,alt:'',width:56,height:56}),el('span',{},x.ad,el('small',{textContent:k?mesafe(km(k,x.cevap)):T.oynanmadi})));b.setAttribute('aria-pressed',x===f);return b}))}
 function ac(x){f=x;const k=kayit.al(f.id);tahmin=k;bitti=!!k;ara.value='';temiz();
   const i=$('ny-img');i.src=f.g;i.width=f.en;i.height=f.boy;i.alt=T.foto;$('ny-kimin').textContent=f.foto?T.kim+f.foto:'';
   turlar();alt();son();uc_(bitti?sigdir([tahmin,f.cevap]):BAS())}
