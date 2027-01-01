@@ -150,7 +150,7 @@ function son(){
   if(oteki)d.append(el('button',{type:'button',textContent:T.baska,onclick:()=>{ac(oteki);basa()}}));
   d.append(el('button',{type:'button',textContent:T.yeniden,onclick:()=>{kayit.yaz(f.id);ac(f);basa()}}));
   const o=el('ol',{className:'adim s-nerede'});for(const[b,m]of f.adim)o.append(el('li',{},el('h3',{textContent:b}),el('p',{textContent:m})));
-  s.replaceChildren(el('div',{},el('h2',{textContent:f.yer}),el('p',{textContent:f.giris}),el('p',{style:'margin-top:16px'},el('a',{className:'v',href:f.video,textContent:yaz_(T.izle,{v:f.ad})})),paylas(k,buldu),d),el('div',{},o));
+  s.replaceChildren(el('div',{},el('h2',{textContent:f.yer}),el('p',{textContent:f.giris})),el('div',{className:'ny-yol'},o),el('div',{},el('p',{},el('a',{className:'v',href:f.video,textContent:yaz_(T.izle,{v:f.ad})})),paylas(k,buldu),d));
 }
 // Paylaşım: düz bağlantılar, dış betik yok. Cevap ne metinde ne görselde geçer.
 function paylas(k,buldu){
