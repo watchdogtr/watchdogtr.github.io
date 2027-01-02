@@ -135,12 +135,12 @@ $('ny-ara').addEventListener('submit',e=>{e.preventDefault();const p=koordinat(a
 
 // tur
 function alt(){
-  const a=$('ny-alt'),yaz=(h,d,is)=>{a.className='ny-alt'+(bitti?' sonuc':'');const p=document.createElement('p');p.append(...[].concat(h));a.replaceChildren(p);if(d){const b=document.createElement('button');b.type='button';b.id='ny-onay';b.textContent=d;b.onclick=is;a.append(b)}};
+  const a=$('ny-alt'),yaz=(h,d,is)=>{a.className='ny-alt'+(bitti?' sonuc':'');const p=document.createElement('p');p.append(...[].concat(h));a.replaceChildren(p);if(d){const b=document.createElement('button');b.type='button';b.id='ny-onay';b.className='btn';b.innerHTML=TUR.dug.onay;b.append(d);b.onclick=is;a.append(b)}};
   if(bitti){const k=km(tahmin,f.cevap),b=document.createElement('b');b.textContent=mesafe(k);yaz([b,yorum(k)]);
     // “Tahmin et”e çift dokunan yeni düğmeye basmış olmasın
-    const oteki=F.find(x=>x!==f&&!kayit.al(x.id)),t=performance.now(),d=el('div',{className:'ny-dug'}),dg=(m,is)=>d.append(el('button',{type:'button',textContent:m,onclick:()=>performance.now()-t>500&&is()}));
-    if(oteki)dg(T.baska,()=>{ac(oteki);$('ny').scrollIntoView({behavior:az?'auto':'smooth'})});
-    dg(T.yeniden,()=>{kayit.yaz(f.id);ac(f)});return a.append(d)}
+    const oteki=F.find(x=>x!==f&&!kayit.al(x.id)),t=performance.now(),d=el('div',{className:'ny-dug'}),dg=(s,m,is)=>{const b=el('button',{type:'button',className:'btn',innerHTML:TUR.dug[s],onclick:()=>performance.now()-t>500&&is()});b.append(m);d.append(b)};
+    if(oteki)dg('ok',T.baska,()=>{ac(oteki);$('ny').scrollIntoView({behavior:az?'auto':'smooth'})});
+    dg('yeniden',T.yeniden,()=>{kayit.yaz(f.id);ac(f)});return a.append(d)}
   if(tahmin)return yaz(T.emin,T.onay,onayla);
   yaz(T.dokun);
 }

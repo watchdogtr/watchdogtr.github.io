@@ -23,7 +23,8 @@ a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid var(--k);
 .one .ic{position:relative;z-index:1;padding:120px max(5vw,18px,var(--i),calc(50vw - 620px)) 40px}
 .one h1{font-size:clamp(42px,7.4vw,88px);line-height:1.03;max-width:12em}
 .spot{font-size:clamp(18px,1.7vw,21px);line-height:1.5;max-width:36em;margin-top:18px;color:var(--m)}
-.dugme{display:inline-block;margin-top:26px;background:var(--k);color:#0F1512;font-weight:600;padding:13px 22px}.dugme:hover{background:#fff}
+/* Genel düğme: dolu daire içinde simge, yanında yazı; zemin yok (Behlül, 2 Ocak 2027). Rengi --b, simgeler simge.py DUG */
+.btn{--b:var(--k);display:inline-flex;align-items:center;gap:12px;font:600 15px/1.2 "Plex Sans",system-ui,sans-serif;color:var(--b);background:none;border:0;padding:3px 0;text-align:left;cursor:pointer;transition:color .15s}.yuv{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--b);color:#0F1512;transition:background .15s}.btn:is(:hover,:focus-visible){--b:#fff}.one .btn{margin-top:23px}
 .giris{padding-block:clamp(26px,3vw,40px) 0}.giris p{font:500 clamp(20px,2.3vw,27px)/1.42 "Plex Serif",Georgia,serif;color:var(--k);max-width:34em}
 .bas{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 20px;margin-bottom:26px}.bas>a{font-weight:600;color:var(--k);padding:8px 0;font-size:16px}.bas>a:hover,.gec a:hover,.ozet dd a:hover{text-decoration:underline;text-underline-offset:4px}
 .izgara{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 20px}
@@ -165,17 +166,17 @@ footer:has(.sade) p:last-child{margin-left:0}
 .ny-ara p{background:#0F1512f7;padding:10px 14px;font-size:15px}
 .ny-yak{position:absolute;right:12px;top:12px;display:grid;gap:1px}.ny-yak button{width:46px;height:46px;border:1px solid #F7F4EF33;background:#0F1512f2;color:var(--k);font-size:24px;line-height:1;padding:0}.ny-yak button:hover{background:var(--k);color:#0F1512}
 .ny-alt{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px 20px;background:#0F1512f2;padding:12px 14px;min-height:70px}
-.ny-alt p{line-height:1.4;font-size:16px;color:var(--k)}.ny-alt button{flex:none;background:var(--p);color:#0F1512;border:0;padding:0 22px;min-height:46px}.ny-alt button:hover{background:#fff}
+.ny-alt p{line-height:1.4;font-size:16px;color:var(--k)}.ny-alt .btn{--b:var(--p);flex:none;font-size:15px;white-space:nowrap}.ny-alt .btn:hover{--b:#fff}
 .ny-alt b{display:block;font:600 34px/1.05 "Plex Serif",Georgia,serif;color:var(--p)}
 .ny-olcek{white-space:nowrap;position:absolute;right:12px;font-size:13px;color:var(--m);border-bottom:2px solid var(--m);text-align:center;line-height:1.3;pointer-events:none;text-shadow:0 0 4px #0B1317}
 .ny-not{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;margin-top:44px;padding-top:16px;border-top:1px solid var(--c);font-size:14px;color:var(--s)}.ny-son.bos+.ny-not{margin-top:26px}.ny-not a{text-decoration:underline;text-underline-offset:3px}
 .ny-son{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:34px clamp(28px,4vw,60px);margin-top:44px;scroll-margin-top:84px}
 .ny-son{grid-template-rows:auto 1fr}.ny-yol{grid-column:2;grid-row:1/3}.ny-son h2{margin-bottom:14px}.ny-son .adim{margin:0}.ny-son .adim li:last-child{padding-bottom:0}.ny-son a.v{color:var(--k);text-decoration:underline;text-underline-offset:4px;font-weight:600}
-.ny-dug{display:flex;gap:8px;flex:none}.ny-alt .ny-dug button{padding:0 18px}.ny-alt .ny-dug button:last-child:not(:only-child){background:#28322D;color:var(--k)}.ny-alt .ny-dug button:last-child:not(:only-child):hover{background:#39453F}
-@media(max-width:600px),(min-width:861px) and (max-width:1060px){.ny-alt.sonuc{flex-wrap:wrap}.ny-alt .ny-dug{flex:1 0 100%}.ny-alt .ny-dug button{flex:1;padding:0 8px}}
+.ny-dug{display:flex;flex-wrap:wrap;gap:6px 24px;flex:none}.ny-alt .ny-dug .btn:last-child:not(:only-child){--b:var(--k)}.ny-alt .ny-dug .btn:last-child:not(:only-child) .yuv{background:#39453F;color:var(--k)}.ny-alt .ny-dug .btn:last-child:not(:only-child):hover .yuv{background:#fff;color:#0F1512}
+@media(max-width:600px),(min-width:861px) and (max-width:1060px){.ny-alt.sonuc{flex-wrap:wrap}.ny-alt .ny-dug{flex:1 0 100%}.ny-dug{column-gap:20px}.ny-dug .btn{gap:10px}}
 #ny-buyuk{width:100vw;height:100dvh;max-width:none;max-height:none;background:#060908;overflow:hidden}
 #ny-buyuk div{position:absolute;inset:0;touch-action:none;cursor:grab}#ny-buyuk img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;user-select:none;-webkit-user-drag:none}
-#ny-buyuk button{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:14px;font:600 16px/1 "Plex Sans",system-ui,sans-serif;background:#0F1512e6;color:var(--k);border:1px solid #F7F4EF33;padding:0 18px;min-height:46px;cursor:pointer}
+#ny-buyuk button{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:14px;text-shadow:0 0 3px #000,0 0 10px #000}
 @media(max-width:860px){.ny-sah{grid-template-columns:minmax(0,1fr);height:auto;gap:10px}.ny-foto{height:auto}.ny-foto img{position:static;height:auto;max-height:54svh}.ny-har{height:min(66svh,560px)}.ny-son{grid-template-columns:minmax(0,1fr);grid-template-rows:none;margin-top:34px;gap:28px}.ny-yol{grid-column:auto;grid-row:auto}
 .ny{padding-inline:0}.ny>:not(.ny-sah){margin-inline:18px}.ny-tur{margin-right:0!important}.ny-alt{padding-inline:18px}}
 /* Kartlar başlığın altında tek satır durur, sığmayınca yana kayar; fareyle oklardan kaydırılır */
@@ -188,7 +189,7 @@ footer:has(.sade) p:last-child{margin-left:0}
 .ny-kart{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);background:#18201C;color:var(--m)}.ny-kart:hover{background:#202A25}
 .ny-kart>img{width:100%;height:100%;max-height:420px;object-fit:cover}.ny-kic{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(24px,4vw,52px)}
 .ny-kart strong{font:600 clamp(28px,3.4vw,44px)/1.12 "Plex Serif",Georgia,serif;color:var(--k);text-wrap:balance}.ny-kart strong b{color:#F6C9A4;font-weight:600}.ny-kme{margin-top:14px;font-size:18px;line-height:1.5}
-.ny-oyna{margin-top:24px;background:#F6C9A4;color:#0F1512;font-weight:600;padding:13px 26px}.ny-kart:hover .ny-oyna{background:#fff}
+.ny-oyna{--b:#F6C9A4;margin-top:21px}.ny-kart:hover .ny-oyna{--b:#fff}
 @media(max-width:780px){.ny-kart{grid-template-columns:minmax(0,1fr)}.ny-kart>img{max-height:260px}}
 @media(max-width:410px){.tepe .logo img{width:132px}}
 @media(max-width:780px){body:has(.ny) #basa{display:none}}
