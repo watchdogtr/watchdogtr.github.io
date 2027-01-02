@@ -105,22 +105,27 @@ span.r-gundem{color:#F7F4EF;background:linear-gradient(#0000 14%,#86292C 14% 97%
 
 /* E-posta bülteni (bulten.py; Behlül, 31 Aralık 2026): ana sayfa ortası, alt bilgi, açılır pencere */
 .bulten{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:28px clamp(28px,6vw,90px);align-items:center}
-.bul label{display:block;font-weight:600;font-size:15px;color:var(--k);margin-bottom:8px}.bul>div{display:flex}
-.bul input[type=email]{flex:1;font:17px/1.2 "Plex Sans",system-ui,sans-serif;color:#0F1512;background:var(--k);border:0;border-radius:0;padding:0 14px;height:50px}.bul input::placeholder{color:#626A64;opacity:1}
-.bul button{font:600 17px/1 "Plex Sans",system-ui,sans-serif;color:#0F1512;background:#D9AEB8;border:0;border-radius:0;padding:0 20px;height:50px;cursor:pointer;white-space:nowrap}.bul button:hover{background:#EBCBD2}.bul button:disabled{opacity:.6;cursor:default}
-.bul :is(input,button):focus-visible,.bulkap:focus-visible{outline:2px solid var(--k);outline-offset:3px}.bul .bal{position:absolute;left:-9999px;width:1px;height:1px}
+/* Arama çubuğuyla aynı biçim: solda soluk serif yer tutucu, altta pembe çizgi, sağda pembe yazıyla “Abone ol” (Behlül, 2 Ocak 2027) */.bul label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.bul>div{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid #D9AEB8}
+.bul input[type=email]{flex:1;font:600 clamp(21px,2.2vw,26px)/1.3 "Plex Serif",Georgia,serif;color:var(--k);caret-color:#D9AEB8;background:none;border:0;outline:0;border-radius:0;padding:0;min-width:0;height:52px}.bul input::placeholder{color:var(--s);opacity:1}.bul input:-webkit-autofill{-webkit-text-fill-color:#F7F4EF;transition:background-color 99999s}
+.bul button{font:600 clamp(21px,2.2vw,26px)/1.3 "Plex Serif",Georgia,serif;color:#D9AEB8;background:none;border:0;padding:0 0 0 8px;height:52px;cursor:pointer;white-space:nowrap}.bul button:hover{color:var(--k)}.bul button:disabled{opacity:.6;cursor:default}
+.bul button:focus-visible,.bulkap:focus-visible{outline:2px solid var(--k);outline-offset:3px}.bul .bal{position:absolute;left:-9999px;width:1px;height:1px}
 .bul .kucuk{font-size:14px;line-height:1.5;color:var(--s);margin-top:10px}.bul .kucuk a{color:var(--m);text-decoration:underline;text-underline-offset:3px;padding:0;display:inline}
 .bul .son{font-weight:600;font-size:16px;line-height:1.45;color:var(--k)}.bul .son:not(:empty){margin-top:12px}.bul.oldu>:not(.son){display:none}.bul.oldu .son{margin:0;font-size:18px}
-footer .sade{flex:0 1 400px;margin-inline:auto}.sade label{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}.bul.sade input[type=email],.bul.sade button{height:44px;font-size:16px}.bul.sade button{padding:0 16px}footer .sade p.son{margin-left:0;font-size:15px}
+footer .sade{flex:0 1 400px;margin-inline:auto}.bul.sade input[type=email]{height:44px;font-size:20px}.bul.sade button{height:44px;font-size:20px}#bulpen .bul :is(input[type=email],button){font-size:21px}footer .sade p.son{margin-left:0;font-size:15px}
 footer:has(.sade) p:last-child{margin-left:0}
 /* Bilgisayarda form, ikonlarla “Hazırlayan” arasındaki boşluğun ortasında (Behlül, 31 Aralık 2026) */
 @media(min-width:1021px){footer:has(.sade){column-gap:16px}footer .sade{flex-basis:330px}}
 @media(max-width:1020px){footer .sade{order:3;flex:1 0 100%;margin:0}footer .sade>*{max-width:480px}footer:has(.sade) p:last-child{margin-left:auto}}@media(max-width:560px){footer:has(.sade) p:last-child{margin-left:0;order:4}}
+.posta{display:flex;align-items:center;gap:12px;font-weight:600;font-size:24px;line-height:1;color:#D9AEB8;margin-bottom:18px}.posta svg{width:44px;height:44px;flex:none}#bulpen .posta{font-size:20px;margin:0 70px 16px 0}#bulpen .posta svg{width:36px;height:36px}#bulpen h2{margin-right:0}
 .bulhak p+p{margin-top:14px}.bulhak{max-width:44em}
 #bulpen{position:fixed;z-index:6;right:22px;bottom:calc(22px + env(safe-area-inset-bottom));width:420px;max-width:calc(100vw - 44px);max-height:calc(100dvh - 44px);overflow:auto;background:#1B2320;border:1px solid #F7F4EF33;box-shadow:0 18px 60px #000a;padding:26px;animation:bulac .3s ease}#bulpen h2{font-size:26px;margin:0 70px 10px 0}#bulpen>p{font-size:16px;line-height:1.5;margin-bottom:18px}
-.bulkap{position:absolute;top:14px;right:14px;font:600 15px/1 "Plex Sans",system-ui,sans-serif;color:var(--k);background:none;border:0;padding:12px;min-height:44px;cursor:pointer}
+.bulkap{position:absolute;top:21px;right:10px;display:flex;color:var(--s);background:none;border:0;padding:12px;cursor:pointer}.bulkap:hover{color:var(--k)}
 @keyframes bulac{from{opacity:0;transform:translateY(12px)}}@media(prefers-reduced-motion:reduce){#bulpen{animation:none}}@media print{#bulpen{display:none}}
-@media(max-width:780px){.bulten{grid-template-columns:1fr}#bulpen{right:0;left:0;bottom:0;width:auto;max-width:none;border-width:1px 0 0;padding:22px max(5vw,18px) calc(22px + env(safe-area-inset-bottom))}}
+@media(max-width:780px){.bulten{grid-template-columns:1fr}.bulkap{top:17px;right:calc(max(5vw,18px) - 16px)}#bulpen{right:0;left:0;bottom:0;width:auto;max-width:none;border-width:1px 0 0;padding:22px max(5vw,18px) calc(22px + env(safe-area-inset-bottom))}}
+/* PostaDedektif sayfası */
+.postasayfa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,390px);grid-template-rows:auto 1fr;gap:0 clamp(36px,8vw,120px);align-items:start}.postasayfa figure{grid-column:2;grid-row:1/3;margin:0}.postasayfa figure img{display:block;width:100%;height:auto;border-radius:6px}.postasayfa figcaption{color:var(--s);font-size:15px;margin-top:12px}
+.postasayfa .posta{font-size:28px;margin-bottom:24px}.postasayfa .posta svg{width:52px;height:52px}.pbas .bul{margin-top:34px;max-width:560px}.yakin{margin-top:30px;font:600 22px/1.3 "Plex Serif",Georgia,serif;color:#D9AEB8}.pmet h2{font-size:25px;margin-top:44px}.pmet p{max-width:36em;margin-top:12px}.pmet p a{color:var(--k);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:860px){.postasayfa{grid-template-columns:1fr}.postasayfa figure{grid-column:1;grid-row:auto;max-width:390px;margin:44px auto 0;width:100%}.postasayfa .pmet{order:1}.postasayfa figure{order:2}}
 /* Nerede? oyunu */
 .ny{--p:#F6C9A4;padding:clamp(22px,3vw,40px) max(5vw,18px,calc(50vw - 620px)) clamp(40px,5vw,72px)}
 .ny .ust{margin-bottom:12px}.ny h1{font-size:clamp(30px,4vw,50px)}.ny h1 b{color:var(--p);font-weight:600}

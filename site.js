@@ -92,7 +92,7 @@ const bulpen=document.getElementById('bulpen');
 if(bulpen){
   const kapa=()=>{bulpen.hidden=true;if(buloku()!=='abone')bulsakla(String(Date.now()))};
   const b=buloku();
-  if(b!=='abone'&&!(Date.now()-b<30*864e5))setTimeout(()=>{if(!document.querySelector('dialog[open]')&&!document.querySelector('.oynat video'))bulpen.hidden=false},1200);
+  if(b!=='abone'&&!document.querySelector('.postasayfa')&&!(Date.now()-b<7*864e5))setTimeout(()=>{if(!document.querySelector('dialog[open]')&&!document.querySelector('.oynat video'))bulpen.hidden=false},1200);
   bulpen.querySelector('.bulkap').addEventListener('click',kapa);
   addEventListener('keydown',e=>{if(e.key==='Escape'&&!bulpen.hidden&&!kutu.open)kapa()});
 }
