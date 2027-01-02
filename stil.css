@@ -123,7 +123,7 @@ footer:has(.sade) p:last-child{margin-left:0}
 @keyframes bulac{from{opacity:0;transform:translateY(12px)}}@media(prefers-reduced-motion:reduce){#bulpen{animation:none}}@media print{#bulpen{display:none}}
 @media(max-width:780px){.bulten{grid-template-columns:1fr}.bulkap{top:17px;right:calc(max(5vw,18px) - 16px)}#bulpen{right:0;left:0;bottom:0;width:auto;max-width:none;border-width:1px 0 0;padding:22px max(5vw,18px) calc(22px + env(safe-area-inset-bottom))}}
 /* PostaDedektif sayfası. Logo, başlık ve alt metin GeoDedektif sayfasıyla aynı yerde ve boyda (Behlül, 2 Ocak 2027); ölçüler oyun.css’teki .ny ile birlikte değişir. */
-.postasayfa{padding:clamp(22px,3vw,40px) max(5vw,18px,calc(50vw - 620px)) clamp(40px,5vw,72px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:0 clamp(32px,5vw,72px);align-items:start}
+.postasayfa{padding:clamp(22px,3vw,40px) max(5vw,18px,calc(50vw - 620px)) clamp(40px,5vw,72px);display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,35vw,440px);gap:0 clamp(32px,6vw,90px);align-items:start}
 .pbas{grid-column:1/-1}.pbas .ust{margin-bottom:12px}.pbas h1{font-size:clamp(30px,4vw,50px)}.pbas .giz{font-size:17px;line-height:1.5;margin:10px 0 0;max-width:44em}.pbas .geo-ad{color:#D9AEB8}
 .postasayfa figure{grid-column:2;grid-row:2;margin:36px 0 0}.postasayfa figure img{display:block;width:100%;height:auto;border-radius:12px}
 .pmet{grid-column:1;grid-row:2;margin-top:36px}.pmet .bul{max-width:560px}.pmet .yakin{margin:0;font:600 22px/1.3 "Plex Serif",Georgia,serif;color:#D9AEB8}.pmet h2{font-size:25px;margin-top:38px}.pmet p{max-width:36em;margin-top:12px}.pmet p a{color:var(--k);text-decoration:underline;text-underline-offset:3px}
@@ -135,6 +135,8 @@ footer:has(.sade) p:last-child{margin-left:0}
 @media(max-width:780px){.tepe .posta-ac{margin-left:0}}
 @media(min-width:781px) and (max-width:900px){.tepe nav{gap:16px}}
 @media(max-width:350px){header.tepe .logo img{width:112px}.tepe :is(.oyna,#ara-ac,.dil.bayrak>*){padding-inline:5px}.tepe .dil{margin-right:-5px}}
+/* PostaDedektif görseli yanındaki metnin ilk satırından son satırına kadar uzanır (Behlül, 2 Ocak 2027) */
+@media(min-width:861px){.postasayfa figure{position:relative;align-self:stretch;margin:42px 0 7px}.postasayfa figure img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:38% 62%}}
 /* Nerede? oyunu */
 .ny{--p:#F6C9A4;padding:clamp(22px,3vw,40px) max(5vw,18px,calc(50vw - 620px)) clamp(40px,5vw,72px)}
 .ny .ust{margin-bottom:12px}.ny h1{font-size:clamp(30px,4vw,50px)}.ny h1 b{color:var(--p);font-weight:600}
