@@ -123,12 +123,12 @@ footer:has(.sade) p:last-child{margin-left:0}
 .bulkap{position:absolute;top:21px;right:10px;display:flex;color:var(--s);background:none;border:0;padding:12px;cursor:pointer}.bulkap:hover{color:var(--k)}
 @keyframes bulac{from{opacity:0;transform:translateY(12px)}}@media(prefers-reduced-motion:reduce){#bulpen{animation:none}}@media print{#bulpen{display:none}}
 @media(max-width:780px){.bulten{grid-template-columns:1fr}.bulkap{top:17px;right:calc(max(5vw,18px,var(--i)) - 16px)}#bulpen{right:0;left:0;bottom:0;width:auto;max-width:none;border-width:1px 0 0;padding:22px max(5vw,18px,var(--i)) calc(22px + env(safe-area-inset-bottom))}}
-/* PostaDedektif sayfası. Logo, başlık ve alt metin GeoDedektif sayfasıyla aynı yerde ve boyda (Behlül, 2 Ocak 2027); ölçüler oyun.css’teki .ny ile birlikte değişir. */
-.postasayfa{padding:clamp(22px,3vw,40px) max(5vw,18px,var(--i),calc(50vw - 620px)) clamp(40px,5vw,72px);display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,35vw,440px);gap:0 clamp(32px,6vw,90px);align-items:start}
-.pbas{grid-column:1/-1}.pbas .ust{margin-bottom:12px}.pbas h1{font-size:clamp(30px,4vw,50px)}.pbas .giz{font-size:17px;line-height:1.5;margin:10px 0 0;max-width:44em}.pbas .geo-ad{color:#D9AEB8}
+/* PostaDedektif sayfası. Logo, başlık ve alt metin GeoDedektif sayfasıyla aynı yerde ve boyda (Behlül, 2 Ocak 2027); ölçüler oyun.css’te ortak. */
+.postasayfa{padding:clamp(40px,5.5vw,76px) max(5vw,18px,var(--i),calc(50vw - 620px)) clamp(40px,5vw,72px);display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,35vw,440px);gap:0 clamp(32px,6vw,90px);align-items:start}
+.pbas{grid-column:1/-1}.pbas .giz{font-size:17px;line-height:1.5;margin:10px 0 0;max-width:44em}.pbas .geo-ad{color:#D9AEB8}
 .postasayfa figure{grid-column:2;grid-row:2;margin:36px 0 0}.postasayfa figure img{display:block;width:100%;height:auto}
 .pmet{grid-column:1;grid-row:2;margin-top:36px}.pmet .bul{max-width:560px}.pmet .yakin{margin:0;font:600 22px/1.3 "Plex Serif",Georgia,serif;color:#D9AEB8}.pmet h2{font-size:25px;margin-top:38px}.pmet p{max-width:36em;margin-top:12px}.pmet p a{color:var(--k);text-decoration:underline;text-underline-offset:3px}
-@media(max-width:860px){.postasayfa{padding-inline:18px;grid-template-columns:minmax(0,1fr)}.postasayfa :is(figure,.pmet){grid-column:1;grid-row:auto}.postasayfa figure{margin-top:28px}.postasayfa figure img{aspect-ratio:1;object-fit:cover}}
+@media(max-width:860px){.postasayfa{padding-inline:max(5vw,18px,var(--i));grid-template-columns:minmax(0,1fr)}.postasayfa :is(figure,.pmet){grid-column:1;grid-row:auto}.postasayfa figure{margin-top:28px}.postasayfa figure img{aspect-ratio:1;object-fit:cover}}
 /* PostaDedektif üst bilgide: geniş ekranda iki uzun logo, dar pencerede ikon (Behlül, 2 Ocak 2027) */
 .tepe .posta-ac{margin-left:-24px}.tepe .posta-ac[aria-current] svg{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px #D9AEB8}
 @media(max-width:1199px){.tepe .oyna{display:flex;gap:0;color:var(--s)}.tepe .oyna span{display:none}}
@@ -145,8 +145,8 @@ footer:has(.sade) p:last-child{margin-left:0}
 @media(min-width:561px) and (max-width:960px){footer{column-gap:20px}.sosyal a{padding:10px 7px}footer .hazir{margin-right:46px}}
 @media(min-width:781px) and (max-height:480px){.tepe{min-height:54px}#basa{bottom:calc(13px + env(safe-area-inset-bottom))}}
 /* Nerede? oyunu */
-.ny{--p:#F6C9A4;padding:clamp(22px,3vw,40px) max(5vw,18px,var(--i),calc(50vw - 620px)) clamp(40px,5vw,72px)}
-.ny .ust{margin-bottom:12px}.ny h1{font-size:clamp(30px,4vw,50px)}.ny h1 b{color:var(--p);font-weight:600}
+.ny{--p:#F6C9A4;padding:clamp(40px,5.5vw,76px) max(5vw,18px,var(--i),calc(50vw - 620px)) clamp(40px,5vw,72px)}
+.ny h1 b{color:var(--p);font-weight:600}
 .ny .giz{font-size:17px;line-height:1.5;margin:10px 0 0;max-width:44em}
 .ny :is(button,input){font:600 16px/1.2 "Plex Sans",system-ui,sans-serif;border-radius:0}.ny button{cursor:pointer}
 .ny :is(button,input,canvas,a):focus-visible,#ny-buyuk button:focus-visible{outline:2px solid var(--k);outline-offset:3px}
@@ -154,7 +154,7 @@ footer:has(.sade) p:last-child{margin-left:0}
 .ny-tur button{flex:none;display:flex;align-items:center;gap:12px;background:#18201C;color:var(--k);border:0;padding:0 18px 0 0;min-height:56px;text-align:left}
 .ny-tur button:hover{background:#28322D}.ny-tur img{width:56px;height:56px;object-fit:cover}.ny-tur small{display:block;font-weight:400;font-size:14px;color:var(--s);margin-top:2px}
 .ny-tur [aria-pressed=true],.ny-tur [aria-pressed=true]:hover{background:var(--p);color:#0F1512}.ny-tur [aria-pressed=true] small{color:#3a2a1a}
-.ny-sah{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:14px;height:clamp(440px,calc(100dvh - 370px),760px)}
+.ny-sah{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:14px;height:clamp(440px,calc(100dvh - 402px),760px)}
 .ny-foto{position:relative;background:var(--pan);border:0;padding:0;display:block;height:100%;width:100%;overflow:hidden}
 .ny-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .ny-foto span{position:absolute;left:0;bottom:0;background:#0F1512d9;color:var(--k);font-size:15px;padding:11px 14px}.ny-foto:hover span{background:var(--k);color:#0F1512}
@@ -178,9 +178,9 @@ footer:has(.sade) p:last-child{margin-left:0}
 #ny-buyuk div{position:absolute;inset:0;touch-action:none;cursor:grab}#ny-buyuk img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;user-select:none;-webkit-user-drag:none}
 #ny-buyuk button{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:14px;text-shadow:0 0 3px #000,0 0 10px #000}
 @media(max-width:860px){.ny-sah{grid-template-columns:minmax(0,1fr);height:auto;gap:10px}.ny-foto{height:auto}.ny-foto img{position:static;height:auto;max-height:54svh}.ny-har{height:min(66svh,560px)}.ny-son{grid-template-columns:minmax(0,1fr);grid-template-rows:none;margin-top:34px;gap:28px}.ny-yol{grid-column:auto;grid-row:auto}
-.ny{padding-inline:0}.ny>:not(.ny-sah){margin-inline:18px}.ny-tur{margin-right:0!important}.ny-alt{padding-inline:18px}}
+.ny{padding-inline:0}.ny>:not(.ny-sah){margin-inline:max(5vw,18px,var(--i))}.ny-tur{margin-right:0!important}.ny-alt{padding-inline:max(5vw,18px,var(--i))}}
 /* Kartlar başlığın altında tek satır durur, sığmayınca yana kayar; fareyle oklardan kaydırılır */
-@media(min-width:861px){.ny-ust .ust{margin-bottom:12px}.ny-tur{margin:18px -3px 15px}}
+@media(min-width:861px){.ny-tur{margin:18px -3px 15px}}
 /* Yana kaydırma okları (Behlül, 1 Ocak 2027); dokunmatik ekranda parmakla kayar, ok çıkmaz */
 .ny-kay{position:relative}.ny .ny-kay>button{display:none}
 @media(hover:hover) and (pointer:fine){.ny .ny-kay>button:not([hidden]){position:absolute;top:3px;height:56px;width:110px;border:0;padding:0 3px;display:flex;align-items:center;color:#0F1512}.ny-kay>button svg{width:40px;height:40px;padding:9px;background:var(--k);border-radius:50%}.ny-kay>button:hover svg{background:var(--p)}
@@ -198,6 +198,8 @@ footer:has(.sade) p:last-child{margin-left:0}
 /* GeoDedektif adı: simge yanında, kutusuz */
 .ust:has(.geo){gap:12px;margin-bottom:18px}.geo{width:44px;height:44px;flex:none}.geo-ad{color:#F6C9A4;font-size:22px;letter-spacing:-.005em}
 @media(max-width:780px){.geo{width:38px;height:38px}.geo-ad{font-size:20px}}
+/* GeoDedektif ve PostaDedektif sayfalarının başındaki logo, Videolar, Yazılar ve Araçlar başlığıyla aynı boyda ve aynı yerde (Behlül, 2 Ocak 2027): yazı boyu stil.css’teki h1, üst boşluk .bant ile aynı; simge satır boyunda */
+:is(.ny,.pbas) .ust:has(.geo){font-size:clamp(34px,5vw,56px);line-height:1.14;gap:.28em;margin-bottom:18px}:is(.ny,.pbas) .geo{width:1.14em;height:1.14em}:is(.ny,.pbas) .geo-ad{font-size:1em;letter-spacing:-.01em}:is(.ny,.pbas) h1{font-size:clamp(24px,2.5vw,32px);letter-spacing:0}
 /* Kartın üstündeki ve altındaki boşluk göze eşit: yazının tabanından karta, karttan başlığın tepesine (Behlül, 1 Ocak 2027) */
 .bant:has(>.ny-kart){padding-top:0;padding-bottom:0}.bant.giris:has(+.bant>.ny-kart){padding-bottom:calc(clamp(28px,3.4vw,46px) + 3px)}.bant:has(>.ny-kart)+.bant{padding-top:clamp(28px,3.4vw,46px)}
 /* Üst satırda uzun logo, dar ekranda yalnız ikon; alt bilgide ikon öbür ikonlarla aynı boyda (Behlül, 1 Ocak 2027) */
